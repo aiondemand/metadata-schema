@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,6 +40,10 @@
       background-color: #2a3242;
       color: #fff;
     }
+    .sidebar a.active {
+      background-color: #2a3242;
+      color: #fff;
+    }
     .main {
       margin-left: 280px;
       padding: 30px;
@@ -50,15 +53,15 @@
       margin-bottom: 20px;
       color: #1f2532;
     }
+    .concept {
+      margin-bottom: 1em;
+    }
     .footer {
       margin-top: 60px;
       font-size: 0.9rem;
       color: #888;
     }
-    /* Prevent any nested wrappers from interfering */
-    .main .sidebar { display: none; }
   </style>
-  
 </head>
 <body>
 
@@ -67,68 +70,43 @@
         <h2 style="margin-bottom: 10px;">Taxonomies</h2>
   </a>
   <a href="AI_Paradigm.html">AI Paradigm</a>
+  <a href="AI_Service_Category.html">AI Service Category</a>
   <a href="Actuation.html">Actuation</a>
   <a href="Approach.html">Approach</a>
   <a href="Business_Function.html">Business Function</a>
   <a href="Business_Problem.html">Business Problem</a>
   <a href="Business_Sector.html">Business Sector</a>
   <a href="Country.html">Country</a>
+  <a href="EDIH_Service_Pillar.html">EDIH Service Pillar</a>
   <a href="Educational_Competency.html">Educational Competency</a>
   <a href="Educational_Level.html">Educational Level</a>
   <a href="Event_Mode.html">Event Mode</a>
   <a href="Event_Status.html">Event Status</a>
+  <a href="Hub_Designation.html">Hub Designation</a>
   <a href="Language.html">Language</a>
   <a href="Learning_Mode.html">Learning Mode</a>
   <a href="Licence.html">Licence</a>
   <a href="MIMEtype.html">MIMEtype</a>
   <a href="News_Category.html">News Category</a>
   <a href="Number_of_Employees.html">Number of Employees</a>
-  <a href="Organisation_Activity_Type.html">Organisation Activity Type</a>
+  <a href="Organisation_Life_Stage.html">Organisation Life Stage</a>
+  <a href="Organisation_Role.html">Organisation Role</a>
+  <a href="Organisation_Size.html">Organisation Size</a>
   <a href="Organisation_Type.html">Organisation Type</a>
-  <a href="Publication.html">Publication</a>
+  <a href="Publication_Type.html">Publication Type</a>
   <a href="Research_Area.html">Research Area</a>
-  <a href="Robot_type.html">Robot type</a>
-  <a href="Scientific_Domain.html">Scientific Domain</a>
+  <a href="Research_Problem.html">Research Problem</a>
+  <a href="Robot_Type.html">Robot Type</a>
+  <a href="Scientific_Domain.html" class="active">Scientific Domain</a>
+  <a href="Service_Portfolio.html">Service Portfolio</a>
+  <a href="Solution.html">Solution</a>
+  <a href="Technology_Type.html">Technology Type</a>
   <a href="Turnover.html">Turnover</a>
-  </div>
+</div>
 
 <div class="main">
   <h1>Scientific Domain</h1>
-  <div class="sidebar">
-  <h2>Taxonomies</h2>
-  <a href="AI_Paradigm.html">AI Paradigm</a>
-  <a href="Actuation.html">Actuation</a>
-  <a href="Approach.html">Approach</a>
-  <a href="Business_Function.html">Business Function</a>
-  <a href="Business_Problem.html">Business Problem</a>
-  <a href="Business_Sector.html">Business Sector</a>
-  <a href="Country.html">Country</a>
-  <a href="Educational_Competency.html">Educational Competency</a>
-  <a href="Educational_Level.html">Educational Level</a>
-  <a href="Event_Mode.html">Event Mode</a>
-  <a href="Event_Status.html">Event Status</a>
-  <a href="Language.html">Language</a>
-  <a href="Learning_Mode.html">Learning Mode</a>
-  <a href="Licence.html">Licence</a>
-  <a href="MIMEtype.html">MIMEtype</a>
-  <a href="News_Category.html">News Category</a>
-  <a href="Number_of_Employees.html">Number of Employees</a>
-  <a href="Organisation_Activity_Type.html">Organisation Activity Type</a>
-  <a href="Organisation_Type.html">Organisation Type</a>
-  <a href="Publication.html">Publication</a>
-  <a href="Research_Area.html">Research Area</a>
-  <a href="Robot_type.html">Robot type</a>
-  <a href="Scientific_Domain.html">Scientific Domain</a>
-  <a href="Turnover.html">Turnover</a>
-  </div>
-
-<div class="main">
-  
-  <html><head>
-<title>Scientific Domain</title>
-<style>body { font-family: sans-serif; padding: 1em; } .concept { margin-bottom: 1em; }</style>
-</head><body>
-
+<p><strong>Description:</strong> Scientific domains, aligned with the EOSC provider profile.</p>
 <div class='concept'>
 <h3>Agricultural Biotechnology</h3>
 <p><strong>Definition:</strong> An area of agricultural science involving the use of scientific tools and techniques, including genetic engineering, molecular markers, molecular diagnostics, vaccines, and tissue culture, to modify living organisms: plants, animals, and microorganisms</p>
@@ -137,6 +115,7 @@
 <div class='concept'>
 <h3>Agricultural Sciences</h3>
 <p><strong>Definition:</strong> Sciences dealing with food and fibre production and processing. They include the technologies of soil cultivation, crop cultivation and harvesting, animal production, and the processing of plant and animal products for human consumption and use.</p>
+<p><strong>Narrower:</strong> Agricultural Biotechnology, Agriculture, forestry, and fisheries, Animal and Dairy Sciences, Other Agricultural Sciences, Veterinary Sciences</p>
 </div>
 <div class='concept'>
 <h3>Agriculture, forestry, and fisheries</h3>
@@ -187,7 +166,7 @@
 <p><strong>Broader:</strong> Natural Sciences</p>
 </div>
 <div class='concept'>
-<h3>Earth and Related Enviromental Sciences</h3>
+<h3>Earth and Related Environmental Sciences</h3>
 <p><strong>Definition:</strong> All aspects of Earth and planetary sciences, and broadly encompasses solid Earth processes, surface and atmospheric dynamics, Earth system history, climate and climate change, marine and freshwater systems, and ecology. It also considers the interactions between humans and these systems.</p>
 <p><strong>Broader:</strong> Natural Sciences</p>
 </div>
@@ -209,14 +188,15 @@
 <div class='concept'>
 <h3>Engineering &amp; Technology</h3>
 <p><strong>Definition:</strong> The application of science and mathematics by which the properties of matter and the sources of energy in nature are made useful to people.</p>
+<p><strong>Narrower:</strong> Chemical Engineering, Civil Engineering, Electrical, electronic and information engineering, Environmental Biotechnology, Environmental Engineering, Industrial Biotechnology, Materials Engineering, Mechanical Engineering, Medical Engineering, Nano-technology, Other Engineering and Technology Sciences</p>
 </div>
 <div class='concept'>
-<h3>Enviromental Biotechnology</h3>
+<h3>Environmental Biotechnology</h3>
 <p><strong>Definition:</strong> Biotechnology that is applied to and used to study the natural environment.</p>
 <p><strong>Broader:</strong> Engineering &amp; Technology</p>
 </div>
 <div class='concept'>
-<h3>Enviromental Engineering</h3>
+<h3>Environmental Engineering</h3>
 <p><strong>Definition:</strong> A discipline related to environmental science. It encompasses broad scientific topics like chemistry, biology, ecology, geology, hydraulics, hydrology, microbiology, and mathematics to create solutions that will protect and also improve the health of living organisms and improve the quality of the environment.</p>
 <p><strong>Broader:</strong> Engineering &amp; Technology</p>
 </div>
@@ -237,6 +217,7 @@
 <div class='concept'>
 <h3>Humanities</h3>
 <p><strong>Definition:</strong> The branches of learning that investigate human constructs and concerns as opposed to natural processes (as in physics or chemistry) and social relations (as in anthropology or economics).</p>
+<p><strong>Narrower:</strong> Arts, History and Archeology, Languages and Literature, Other Humanities, Philosophy, Ethics and Religion</p>
 </div>
 <div class='concept'>
 <h3>Industrial Biotechnology</h3>
@@ -265,6 +246,7 @@
 <div class='concept'>
 <h3>Medical &amp; Health Sciences</h3>
 <p><strong>Definition:</strong> The science of dealing with the maintenance of health and the prevention and treatment of disease.</p>
+<p><strong>Narrower:</strong> Basic Medicine, Clinical Medicine, Health Sciences, Medical Biotechnology, Other Medical Sciences</p>
 </div>
 <div class='concept'>
 <h3>Medical Biotechnology</h3>
@@ -284,9 +266,7 @@
 <div class='concept'>
 <h3>Natural Sciences</h3>
 <p><strong>Definition:</strong> Any of the sciences (such as physics, chemistry, or biology) that deal with matter, energy, and their interrelations and transformations or with objectively measurable phenomena.</p>
-</div>
-<div class='concept'>
-<h3>Other</h3>
+<p><strong>Narrower:</strong> Biological Sciences, Chemical Sciences, Computer and Information Sciences, Earth and Related Environmental Sciences, Mathematics, Other Natural Sciences, Physical Sciences</p>
 </div>
 <div class='concept'>
 <h3>Other Agricultural Sciences</h3>
@@ -332,13 +312,14 @@
 <p><strong>Broader:</strong> Social Sciences</p>
 </div>
 <div class='concept'>
-<h3>Social Sciences</h3>
-<p><strong>Definition:</strong> A branch of science that deals with the institutions and functioning of human society and with the interpersonal relationships of individuals as members of society.</p>
-</div>
-<div class='concept'>
 <h3>Social and Economic Geography</h3>
 <p><strong>Definition:</strong> The subfield of human geography that studies economic and social activity and factors affecting it.</p>
 <p><strong>Broader:</strong> Social Sciences</p>
+</div>
+<div class='concept'>
+<h3>Social Sciences</h3>
+<p><strong>Definition:</strong> A branch of science that deals with the institutions and functioning of human society and with the interpersonal relationships of individuals as members of society.</p>
+<p><strong>Narrower:</strong> Economics and Business, Educational Sciences, Law, Media and Communications, Other Social Sciences, Political Sciences, Psychology, Social and Economic Geography, Sociology</p>
 </div>
 <div class='concept'>
 <h3>Sociology</h3>

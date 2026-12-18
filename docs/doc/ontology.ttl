@@ -7,73 +7,51 @@
 @base <http://aiod.eu/data/> .
 
 <http://aiod.eu/data/> rdf:type owl:Ontology ;
-                        owl:versionIRI <http://aiod.eu/data/4.0> ;
-                        <http://purl.org/dc/terms/bibliographicCitation> "Antonis Koukourikos, Marianna Tsigkou, Costas Spyropoulos. AIoD Metadata Model. Revision: v4.0. "@en ;
+                        owl:versionIRI <http://aiod.eu/data/6.1> ;
+                        owl:imports <http://www.w3.org/2004/02/skos/core> ,
+                                    <http://www.w3.org/ns/dcat> ,
+                                    <http://xmlns.com/foaf/0.1/> ;
+                        <http://purl.org/dc/terms/bibliographicCitation> "Antonis Koukourikos, Marianna Tsigkou, Costas Spyropoulos. AIoD Metadata Model. Revision: v6.1."@en ;
                         <http://purl.org/dc/terms/creator> "Antonis Koukourikos, Marianna Tsigkou, Costas Spyropoulos." ;
-                        <http://purl.org/dc/terms/description> "AIoD Metadata Model represents concepts and relationships related to AI assets and resources."@en ;
+                        <http://purl.org/dc/terms/description> "AIoD Metadata Model represents concepts and relationships related to AI assets and resources. Its categorical values are provided by the AIoD Master Taxonomy (http://aiod.eu/data/schemas/), linked through SKOS bridge classes. Revision v6.1 aligns the model with Master Taxonomy v3.0: new bridge classes and properties for organisation role, size and life stage, AI service categories, service portfolio and technology types; completes the bridge-class declarations; deprecates :OrganisationActivityType / :has_activity_type in favour of :OrganisationRole / :organisation_role; re-declares the IRIs renamed in v5.0 as deprecated aliases; and corrects labels and comments. v6.0 added the :DigitalInnovationHub project subtype for EDIH ingestion (with :HubDesignation and :EDIHServicePillar), generalised the :InvolvementLevel reification to competence and maturity across sectors, services, technologies and EDIH pillars, and aligned :Distribution with DCAT. v5.1 promoted :Solution and :ResearchProblem to SKOS-bridged categorical classes, so that the Sector -> Function -> Problem -> Solution -> Approach conceptualisation is expressed between SKOS concepts. v5.0 applied OWL DL corrections, SKOS-bridged taxonomy classes, alignment with DCTerms, DCAT and FOAF, and normalised naming."@en ;
                         <http://purl.org/dc/terms/issued> "2025-03-12"^^xsd:date ;
                         <http://purl.org/dc/terms/license> <https://raw.githubusercontent.com/aiondemand/metadata-schema/main/LICENSE> ;
-                        <http://purl.org/dc/terms/modified> "2024-03-12"^^xsd:date ;
-                        <http://purl.org/dc/terms/publisher> "Institute of Informatics and Telecommunications (IIT), NCSR Demokritos " ;
+                        <http://purl.org/dc/terms/modified> "2026-12-14"^^xsd:date ;
+                        <http://purl.org/dc/terms/publisher> "Institute of Informatics and Telecommunications (IIT), NCSR Demokritos" ;
                         <http://purl.org/dc/terms/title> "AIoD Metadata Model"@en ;
                         <http://purl.org/vocab/vann/preferredNamespacePrefix> "aiod" ;
                         <http://purl.org/vocab/vann/preferredNamespaceUri> "http://aiod.eu/data/" ;
-                        owl:versionInfo "v4.0" .
+                        rdfs:seeAlso <http://aiod.eu/data/schemas/> ;
+                        owl:priorVersion <http://aiod.eu/data/6.0> ;
+                        owl:versionInfo "v6.1" .
 
 #################################################################
 #    Annotation properties
 #################################################################
 
-###  http://purl.org/dc/terms/bibliographicCitation
-<http://purl.org/dc/terms/bibliographicCitation> rdf:type owl:AnnotationProperty .
+###  http://aiod.eu/data/country
+:country rdf:type owl:AnnotationProperty ;
+         rdfs:subPropertyOf <http://purl.org/dc/terms/spatial> .
 
 
-###  http://purl.org/dc/terms/creator
-<http://purl.org/dc/terms/creator> rdf:type owl:AnnotationProperty .
+###  http://aiod.eu/data/creator
+:creator rdf:type owl:AnnotationProperty ;
+         rdfs:subPropertyOf <http://purl.org/dc/terms/creator> .
 
 
-###  http://purl.org/dc/terms/description
-<http://purl.org/dc/terms/description> rdf:type owl:AnnotationProperty .
+###  http://aiod.eu/data/description
+:description rdf:type owl:AnnotationProperty ;
+             rdfs:subPropertyOf <http://purl.org/dc/terms/description> .
 
 
-###  http://purl.org/dc/terms/issued
-<http://purl.org/dc/terms/issued> rdf:type owl:AnnotationProperty .
+###  http://aiod.eu/data/language
+:language rdf:type owl:AnnotationProperty ;
+          rdfs:subPropertyOf <http://purl.org/dc/terms/language> .
 
 
-###  http://purl.org/dc/terms/license
-<http://purl.org/dc/terms/license> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/dc/terms/modified
-<http://purl.org/dc/terms/modified> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/dc/terms/publisher
-<http://purl.org/dc/terms/publisher> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/dc/terms/title
-<http://purl.org/dc/terms/title> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/vocab/vann/preferredNamespacePrefix
-<http://purl.org/vocab/vann/preferredNamespacePrefix> rdf:type owl:AnnotationProperty .
-
-
-###  http://purl.org/vocab/vann/preferredNamespaceUri
-<http://purl.org/vocab/vann/preferredNamespaceUri> rdf:type owl:AnnotationProperty .
-
-
-###  http://www.w3.org/2004/02/skos/core#relatedMatch
-<http://www.w3.org/2004/02/skos/core#relatedMatch> rdf:type owl:AnnotationProperty .
-
-
-#################################################################
-#    Datatypes
-#################################################################
-
-###  http://www.w3.org/2001/XMLSchema#date
-xsd:date rdf:type rdfs:Datatype .
+###  http://aiod.eu/data/source
+:source rdf:type owl:AnnotationProperty ;
+        rdfs:subPropertyOf <http://purl.org/dc/terms/source> .
 
 
 #################################################################
@@ -99,16 +77,30 @@ xsd:date rdf:type rdfs:Datatype .
 :address rdf:type owl:ObjectProperty ;
          rdfs:domain :ContactDetails ;
          rdfs:range :Location ;
-         rdfs:comment "The postal address associated with the ContactDetails." ;
-         rdfs:label "address"@en .
+         rdfs:comment "The postal address associated with the ContactDetails, modelled as a :Location. Combine with :country on the linked Location to identify the country."@en ;
+         rdfs:label "address"@en ;
+         rdfs:seeAlso :country ,
+                      :location .
+
+
+###  http://aiod.eu/data/addressed_by
+:addressed_by rdf:type owl:ObjectProperty ;
+              owl:inverseOf :addresses ;
+              rdfs:domain :Problem ;
+              rdfs:range :Solution ;
+              rdfs:comment "Indicates the Solution patterns that address this Problem. Inverse of :addresses."@en ;
+              rdfs:label "addressed by"@en .
 
 
 ###  http://aiod.eu/data/addresses
 :addresses rdf:type owl:ObjectProperty ;
            rdfs:domain :Solution ;
            rdfs:range :Problem ;
-           rdfs:comment "Indicates the problem that the solution aims to solve."@en ;
-           rdfs:label "addresses"@en .
+           rdfs:comment "Indicates the Problem (Business or Research) that a Solution pattern addresses. Solution → Problem edge in the Sector → Function → Problem → Solution → Approach conceptualisation."@en ;
+           rdfs:label "addresses"@en ;
+           rdfs:seeAlso :applies ,
+                        :faces ,
+                        :underlying_research_problem .
 
 
 ###  http://aiod.eu/data/aiod_entry
@@ -123,29 +115,39 @@ xsd:date rdf:type rdfs:Datatype .
 :announced_in rdf:type owl:ObjectProperty ;
               rdfs:domain :SuccessStory ;
               rdfs:range :Announcement ;
-              rdfs:comment "The Announcement in which the entity is disclosed." ;
+              rdfs:comment "The Announcement in which the entity is disclosed."@en ;
               rdfs:label "announced in"@en .
+
+
+###  http://aiod.eu/data/applied_by
+:applied_by rdf:type owl:ObjectProperty ;
+            owl:inverseOf :applies ;
+            rdfs:domain :Solution ;
+            rdfs:range :AIAsset ;
+            rdfs:comment "Indicates the AI Assets that embody or implement this Solution pattern. Inverse of :applies."@en ;
+            rdfs:label "applied by"@en .
 
 
 ###  http://aiod.eu/data/applies
 :applies rdf:type owl:ObjectProperty ;
          rdfs:domain :AIAsset ;
          rdfs:range :Solution ;
-         rdfs:comment "The AIAsset used to implement a Solution." ;
-         rdfs:label "applies"@en .
+         rdfs:comment "Indicates the Solution pattern that an AI Asset embodies or implements. AIAsset → Solution edge in the Sector → Function → Problem → Solution → Approach conceptualisation."@en ;
+         rdfs:label "applies"@en ;
+         rdfs:seeAlso :addresses ,
+                      :uses .
 
 
 ###  http://aiod.eu/data/business_sector
 :business_sector rdf:type owl:ObjectProperty ;
                  rdfs:domain :AIResource ;
                  rdfs:range :BusinessSector ;
-                 rdfs:comment "An industrial sector where a resource is or can be of use (possibly in the context of a larger framework or initiative)." ;
+                 rdfs:comment "An industrial sector where a resource is or can be of use (possibly in the context of a larger framework or initiative)."@en ;
                  rdfs:label "business sector"@en .
 
 
 ###  http://aiod.eu/data/carries_model
 :carries_model rdf:type owl:ObjectProperty ;
-               rdfs:subPropertyOf owl:topObjectProperty ;
                rdfs:domain :RoboticEquipment ;
                rdfs:range :RobotModel ;
                rdfs:label "carries model"@en .
@@ -163,7 +165,7 @@ xsd:date rdf:type rdfs:Datatype .
 :connected_to rdf:type owl:ObjectProperty ;
               rdfs:domain :WorkflowStep ;
               rdfs:range :WorkflowStep ;
-              rdfs:comment "A WorkflowStep is linked to another WorkflowStep." ;
+              rdfs:comment "A WorkflowStep is linked to another WorkflowStep."@en ;
               rdfs:label "connected to"@en .
 
 
@@ -171,7 +173,7 @@ xsd:date rdf:type rdfs:Datatype .
 :contact rdf:type owl:ObjectProperty ;
          rdfs:domain :AIResource ;
          rdfs:range :Person ;
-         rdfs:comment "A contact person for acquiring information on the resource." ;
+         rdfs:comment "A contact person for acquiring information on the resource."@en ;
          rdfs:label "contact"@en .
 
 
@@ -179,31 +181,29 @@ xsd:date rdf:type rdfs:Datatype .
 :contact_info rdf:type owl:ObjectProperty ;
               rdfs:domain :Agent ;
               rdfs:range :ContactDetails ;
-              rdfs:comment "Contact information for the agent." ;
+              rdfs:comment "Contact information for the agent."@en ;
               rdfs:label "contact info"@en .
-
-
-###  http://aiod.eu/data/content
-:content rdf:type owl:ObjectProperty ,
-                  owl:FunctionalProperty ;
-         rdfs:domain :AIoDEntry ;
-         rdfs:range owl:Thing .
 
 
 ###  http://aiod.eu/data/coordinator
 :coordinator rdf:type owl:ObjectProperty ;
              rdfs:domain :Project ;
              rdfs:range :Organisation ;
-             rdfs:comment "The coordinating organisation for the project." ;
+             rdfs:comment "The coordinating organisation for the project."@en ;
              rdfs:label "coordinator"@en .
+
+
+###  http://aiod.eu/data/country
+:country rdf:type owl:ObjectProperty ,
+                  owl:FunctionalProperty ;
+         rdfs:domain :Location ;
+         rdfs:range :Country .
 
 
 ###  http://aiod.eu/data/creator
 :creator rdf:type owl:ObjectProperty ;
          rdfs:domain :AIAsset ;
-         rdfs:range :Agent ;
-         rdfs:comment "An entity responsible for making the AI asset." ;
-         rdfs:label "creator"@en .
+         rdfs:range :Agent .
 
 
 ###  http://aiod.eu/data/current_event_status
@@ -211,6 +211,14 @@ xsd:date rdf:type rdfs:Datatype .
                       rdfs:domain :Event ;
                       rdfs:range :EventStatus ;
                       rdfs:label "current event status"@en .
+
+
+###  http://aiod.eu/data/dataset_type
+:dataset_type rdf:type owl:ObjectProperty ;
+              rdfs:domain :Dataset ;
+              rdfs:range <http://www.w3.org/2004/02/skos/core#Concept> ;
+              rdfs:comment "The type of dataset according to possibly different classification schemes."@en ;
+              rdfs:label "dataset type"@en .
 
 
 ###  http://aiod.eu/data/datasheet
@@ -222,17 +230,19 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://aiod.eu/data/distribution
 :distribution rdf:type owl:ObjectProperty ;
+              rdfs:subPropertyOf <http://www.w3.org/ns/dcat#distribution> ;
               rdfs:domain :AIAsset ;
               rdfs:range :Distribution ;
-              rdfs:comment "A Distribution of the AI Asset." ;
+              rdfs:comment "A Distribution of the AI Asset."@en ;
               rdfs:label "distribution"@en .
 
 
 ###  http://aiod.eu/data/documented_in
 :documented_in rdf:type owl:ObjectProperty ;
+               owl:inverseOf :documents ;
                rdfs:domain :AIResource ;
                rdfs:range :KnowledgeAsset ;
-               rdfs:comment "A Knowledge Asset describing and documenting the given resource." ;
+               rdfs:comment "A Knowledge Asset describing and documenting the given resource."@en ;
                rdfs:label "documented in"@en .
 
 
@@ -240,7 +250,7 @@ xsd:date rdf:type rdfs:Datatype .
 :documents rdf:type owl:ObjectProperty ;
            rdfs:domain :KnowledgeAsset ;
            rdfs:range :AIResource ;
-           rdfs:comment "An AI resource for which the Knowledge Asset acts as an information source." ;
+           rdfs:comment "An AI resource for which the Knowledge Asset acts as an information source."@en ;
            rdfs:label "documents"@en .
 
 
@@ -248,7 +258,7 @@ xsd:date rdf:type rdfs:Datatype .
 :duration rdf:type owl:ObjectProperty ;
           rdfs:domain :Event ;
           rdfs:range :Size ;
-          rdfs:comment "The length of the Event in the unit specified by the associated Size entity." ;
+          rdfs:comment "The length of the Event in the unit specified by the associated Size entity."@en ;
           rdfs:label "duration"@en .
 
 
@@ -256,7 +266,7 @@ xsd:date rdf:type rdfs:Datatype .
 :editor rdf:type owl:ObjectProperty ;
         rdfs:domain :AIoDEntry ;
         rdfs:range :ContactDetails ;
-        rdfs:comment "The person responsible for maintaining the entry." ;
+        rdfs:comment "The person responsible for maintaining the entry."@en ;
         rdfs:label "editor"@en .
 
 
@@ -264,24 +274,37 @@ xsd:date rdf:type rdfs:Datatype .
 :entails rdf:type owl:ObjectProperty ;
          rdfs:domain :BusinessSector ;
          rdfs:range :BusinessFunction ;
-         rdfs:comment "A Business Sector involves Business Function." ;
-         rdfs:label "entails"@en .
+         rdfs:comment "Indicates that a Business Sector involves a particular Business Function. Sector → Function edge in the Sector → Function → Problem → Solution → Approach conceptualisation."@en ;
+         rdfs:label "entails"@en ;
+         rdfs:seeAlso :faces .
 
 
 ###  http://aiod.eu/data/entails_step
 :entails_step rdf:type owl:ObjectProperty ;
               rdfs:domain :WorkflowExecution ;
               rdfs:range :WorkflowExecutionStep ;
-              rdfs:comment "The Workflow Execution Step that is executed as part of the specific workflow run." ;
+              rdfs:comment "The Workflow Execution Step that is executed as part of the specific workflow run."@en ;
               rdfs:label "entails step"@en .
+
+
+###  http://aiod.eu/data/equivalent_to
+:equivalent_to rdf:type owl:ObjectProperty ;
+               owl:equivalentProperty :sameAs ;
+               rdfs:domain :AIoDConcept ;
+               rdfs:range :AIoDConcept ;
+               rdfs:comment "An equivalence relationship between entities."@en ;
+               rdfs:label "equivalent to"@en .
 
 
 ###  http://aiod.eu/data/faces
 :faces rdf:type owl:ObjectProperty ;
        rdfs:domain :BusinessFunction ;
        rdfs:range :BusinessProblem ;
-       rdfs:comment "The Business Function is challenged by a specific Business Problem." ;
-       rdfs:label "faces"@en .
+       rdfs:comment "Indicates that a Business Function is challenged by a specific Business Problem. Function → Problem edge in the Sector → Function → Problem → Solution → Approach conceptualisation."@en ;
+       rdfs:label "faces"@en ;
+       rdfs:seeAlso :addresses ,
+                    :entails ,
+                    :underlying_research_problem .
 
 
 ###  http://aiod.eu/data/falls_under_paradigm
@@ -295,7 +318,7 @@ xsd:date rdf:type rdfs:Datatype .
 :follows rdf:type owl:ObjectProperty ;
          rdfs:domain :Operation ;
          rdfs:range :Operation ;
-         rdfs:comment "The next Operation in the workflow execution step." ;
+         rdfs:comment "The next Operation in the workflow execution step."@en ;
          rdfs:label "follows"@en .
 
 
@@ -303,7 +326,7 @@ xsd:date rdf:type rdfs:Datatype .
 :formal_prerequisite rdf:type owl:ObjectProperty ;
                      rdfs:domain :Course ;
                      rdfs:range :Course ;
-                     rdfs:comment "The course a learner must successfully complete before enrolling to another course." ;
+                     rdfs:comment "The course a learner must successfully complete before enrolling to another course."@en ;
                      rdfs:label "formal prerequisite"@en .
 
 
@@ -316,31 +339,39 @@ xsd:date rdf:type rdfs:Datatype .
                                   )
                     ] ;
         rdfs:range :Agent ;
-        rdfs:comment "The Agent responsible for funding the Dataset or associated with the Funding Opportunity" ;
+        rdfs:comment "The Agent funding the Dataset or Project, or offering the Funding Opportunity."@en ;
         rdfs:label "funder"@en .
+
+
+###  http://aiod.eu/data/funding_opportunity_type
+:funding_opportunity_type rdf:type owl:ObjectProperty ;
+                          rdfs:domain :FundingOpportunity ;
+                          rdfs:range <http://www.w3.org/2004/02/skos/core#Concept> ;
+                          rdfs:label "funding opportunity type"@en .
 
 
 ###  http://aiod.eu/data/hardware_requirement
 :hardware_requirement rdf:type owl:ObjectProperty ;
                       rdfs:domain :RunnableDistribution ;
                       rdfs:range :ComputationalRequirement ;
-                      rdfs:comment "The Computational Requirement that is necessary for the functioning of the Runnable Distribution" ;
+                      rdfs:comment "The Computational Requirement that is necessary for the functioning of the Runnable Distribution."@en ;
                       rdfs:label "hardware requirement"@en .
 
 
 ###  http://aiod.eu/data/has_activity_type
 :has_activity_type rdf:type owl:ObjectProperty ;
-                   rdfs:domain :Organisation ;
-                   rdfs:range :OrganisationActivityType ;
-                   rdfs:label "has activity type"@en .
+                   <http://purl.org/dc/terms/isReplacedBy> :organisation_role ;
+                   rdfs:comment "Deprecated in v6.1: use :organisation_role."@en ;
+                   rdfs:label "has activity type"@en ;
+                   owl:deprecated "true"^^xsd:boolean .
 
 
 ###  http://aiod.eu/data/has_computational_requirement
 :has_computational_requirement rdf:type owl:ObjectProperty ;
                                rdfs:domain :Distribution ;
                                rdfs:range :ComputationalRequirement ;
-                               rdfs:comment "The ComputationalRequirement needed for the Distribution to function." ;
-                               rdfs:label "has computational requiremnt"@en .
+                               rdfs:comment "The ComputationalRequirement needed for the Distribution to function."@en ;
+                               rdfs:label "has computational requirement"@en .
 
 
 ###  http://aiod.eu/data/has_cpu
@@ -351,7 +382,7 @@ xsd:date rdf:type rdfs:Datatype .
                                    )
                      ] ;
          rdfs:range :CPU ;
-         rdfs:comment "The CPU used." ;
+         rdfs:comment "The CPU used."@en ;
          rdfs:label "has cpu"@en .
 
 
@@ -381,7 +412,7 @@ xsd:date rdf:type rdfs:Datatype .
           owl:inverseOf :part_of ;
           rdfs:domain :AIResource ;
           rdfs:range :AIResource ;
-          rdfs:comment "A resource that includes this resource." ;
+          rdfs:comment "A resource that is included as a part or component of this resource. Inverse of :part_of."@en ;
           rdfs:label "has part"@en .
 
 
@@ -393,17 +424,26 @@ xsd:date rdf:type rdfs:Datatype .
                       rdfs:label "has platform account"@en .
 
 
+###  http://aiod.eu/data/hub_designation
+:hub_designation rdf:type owl:ObjectProperty ;
+                 rdfs:domain :DigitalInnovationHub ;
+                 rdfs:range :HubDesignation ;
+                 rdfs:comment "The programme designation of a Digital Innovation Hub: fully designated EDIH, predecessor DIH, or Seal of Excellence."@en ;
+                 rdfs:label "hub designation"@en .
+
+
 ###  http://aiod.eu/data/in_network
 :in_network rdf:type owl:ObjectProperty ;
             rdfs:domain :NetworkMembership ;
-            rdfs:range :OrganisationalNetwork .
+            rdfs:range :OrganisationalNetwork ;
+            rdfs:label "in network"@en .
 
 
 ###  http://aiod.eu/data/includes_media
 :includes_media rdf:type owl:ObjectProperty ;
                 rdfs:domain :NewsItem ;
                 rdfs:range :Multimedia ;
-                rdfs:comment "Multimedia content included in the news item." ;
+                rdfs:comment "Multimedia content included in the news item."@en ;
                 rdfs:label "includes media"@en .
 
 
@@ -411,7 +451,7 @@ xsd:date rdf:type rdfs:Datatype .
 :includes_operation rdf:type owl:ObjectProperty ;
                     rdfs:domain :WorkflowExecutionStep ;
                     rdfs:range :Operation ;
-                    rdfs:comment "The Operation included in the WorkflowExecutionStep." ;
+                    rdfs:comment "The Operation included in the WorkflowExecutionStep."@en ;
                     rdfs:label "includes operation"@en .
 
 
@@ -419,7 +459,7 @@ xsd:date rdf:type rdfs:Datatype .
 :includes_resource rdf:type owl:ObjectProperty ;
                    rdfs:domain :ResourceBundle ;
                    rdfs:range :AIResource ;
-                   rdfs:comment "An AIResource that constitutes part of the Resource Bundle." ;
+                   rdfs:comment "An AIResource that constitutes part of the Resource Bundle."@en ;
                    rdfs:label "includes resource"@en .
 
 
@@ -427,7 +467,7 @@ xsd:date rdf:type rdfs:Datatype .
 :includes_step rdf:type owl:ObjectProperty ;
                rdfs:domain :Workflow ;
                rdfs:range :WorkflowStep ;
-               rdfs:comment "The WorkflowSteps that were followed during the execution." ;
+               rdfs:comment "The WorkflowSteps that were followed during the execution."@en ;
                rdfs:label "includes step"@en .
 
 
@@ -435,29 +475,47 @@ xsd:date rdf:type rdfs:Datatype .
 :invoked_by rdf:type owl:ObjectProperty ;
             rdfs:domain :WorkflowExecutionStep ;
             rdfs:range :AIResource ;
-            rdfs:comment "The AIResource responsible for the initiating of the step." ;
+            rdfs:comment "The AIResource responsible for the initiating of the step."@en ;
             rdfs:label "invoked by"@en .
 
 
 ###  http://aiod.eu/data/involved_in_area
 :involved_in_area rdf:type owl:ObjectProperty ;
-                  rdfs:domain :Organisation ;
+                  rdfs:domain :EcosystemResource ;
                   rdfs:range :InvolvementLevel ;
+                  rdfs:comment "Associates an ecosystem resource (e.g. an Organisation or a Digital Innovation Hub) with a reified level of involvement, competence or maturity in a given area."@en ;
                   rdfs:label "involved in area"@en .
 
 
 ###  http://aiod.eu/data/involvement_area
 :involvement_area rdf:type owl:ObjectProperty ;
                   rdfs:domain :InvolvementLevel ;
-                  rdfs:range :Expertise ;
+                  rdfs:range [ rdf:type owl:Class ;
+                               owl:unionOf ( :Approach
+                                             :EDIHServicePillar
+                                             :Expertise
+                                             :Service
+                                             :ServicePortfolio
+                                             :TechnologyType
+                                           )
+                             ] ;
+                  rdfs:comment "The dimension in which involvement, competence or maturity is declared: an area of expertise (e.g. a business sector), a service, a technology/approach, a service-portfolio or technology type, or an EDIH service pillar."@en ;
                   rdfs:label "involvement area"@en .
+
+
+###  http://aiod.eu/data/involvement_level
+:involvement_level rdf:type owl:ObjectProperty ;
+                   rdfs:domain :InvolvementLevel ;
+                   rdfs:range <http://www.w3.org/2004/02/skos/core#Concept> ;
+                   rdfs:comment "The level of involvement, competence or maturity recorded by an InvolvementLevel, drawn from a level scale (e.g. 0-5)."@en ;
+                   rdfs:label "involvement level"@en .
 
 
 ###  http://aiod.eu/data/issuer
 :issuer rdf:type owl:ObjectProperty ;
         rdfs:domain :JobAnnouncement ;
         rdfs:range :Organisation ;
-        rdfs:comment "The Organisation posting the job." ;
+        rdfs:comment "The Organisation posting the job."@en ;
         rdfs:label "issuer"@en .
 
 
@@ -474,25 +532,37 @@ xsd:date rdf:type rdfs:Datatype .
                rdfs:label "learning mode"@en .
 
 
+###  http://aiod.eu/data/life_stage
+:life_stage rdf:type owl:ObjectProperty ,
+                     owl:FunctionalProperty ;
+            rdfs:domain :Organisation ;
+            rdfs:range :OrganisationLifeStage ;
+            rdfs:comment "The life stage of the Organisation; single-valued."@en ;
+            rdfs:label "life stage"@en .
+
+
 ###  http://aiod.eu/data/location
 :location rdf:type owl:ObjectProperty ;
           rdfs:domain :AIResource ;
           rdfs:range :Location ;
-          rdfs:label "location"@en .
+          rdfs:comment "The geographic Location associated with the AI Resource. Inherited by all subclasses of :AIResource, including :Organisation, :Person, :Event, :Project, :EducationalResource and :Service. Combine with :country on the linked Location to identify the country."@en ;
+          rdfs:label "location"@en ;
+          rdfs:seeAlso :address ,
+                       :country .
 
 
 ###  http://aiod.eu/data/logo
 :logo rdf:type owl:ObjectProperty ;
       rdfs:domain :AIResource ;
       rdfs:range :Image ;
-      rdfs:label "Logo"@en .
+      rdfs:label "logo"@en .
 
 
 ###  http://aiod.eu/data/media
 :media rdf:type owl:ObjectProperty ;
        rdfs:domain :AIResource ;
        rdfs:range :Multimedia ;
-       rdfs:comment "An image depicting or associated with the resource." ;
+       rdfs:comment "An image depicting or associated with the resource."@en ;
        rdfs:label "media"@en .
 
 
@@ -500,7 +570,7 @@ xsd:date rdf:type rdfs:Datatype .
 :member rdf:type owl:ObjectProperty ;
         rdfs:domain :Organisation ;
         rdfs:range :Agent ;
-        rdfs:comment "The entity who participates in the Organisation." ;
+        rdfs:comment "The entity who participates in the Organisation."@en ;
         rdfs:label "member"@en .
 
 
@@ -508,40 +578,77 @@ xsd:date rdf:type rdfs:Datatype .
 :member_of rdf:type owl:ObjectProperty ;
            rdfs:domain :Person ;
            rdfs:range :Organisation ;
-           rdfs:comment "The Organisation that a Person affiliates with." ;
+           rdfs:comment "The Organisation that a Person affiliates with."@en ;
            rdfs:label "member of"@en .
 
 
 ###  http://aiod.eu/data/memory
 :memory rdf:type owl:ObjectProperty ,
                  owl:FunctionalProperty ;
-        rdfs:domain :Accelerator ,
-                    [ rdf:type owl:Class ;
-                      owl:unionOf ( :ComputationalAsset
+        rdfs:domain [ rdf:type owl:Class ;
+                      owl:unionOf ( :Accelerator
+                                    :ComputationalAsset
                                     :ComputationalRequirement
                                   )
                     ] ;
-        rdfs:range :Memory .
+        rdfs:range :Memory ;
+        rdfs:label "memory"@en .
+
+
+###  http://aiod.eu/data/memory_type
+:memory_type rdf:type owl:ObjectProperty ,
+                      owl:FunctionalProperty ;
+             rdfs:domain :Memory ;
+             rdfs:range <http://www.w3.org/2004/02/skos/core#Concept> ;
+             rdfs:comment "The type of memory."@en ;
+             rdfs:label "memory type"@en .
+
+
+###  http://aiod.eu/data/news_status
+:news_status rdf:type owl:ObjectProperty ;
+             rdfs:domain :NewsItem ;
+             rdfs:range <http://www.w3.org/2004/02/skos/core#Concept> ;
+             rdfs:comment "The publication status of the news item."@en ;
+             rdfs:label "news status"@en .
 
 
 ###  http://aiod.eu/data/number_of_employees
 :number_of_employees rdf:type owl:ObjectProperty ;
                      rdfs:domain :Organisation ;
-                     rdfs:range :CompanySize .
+                     rdfs:range :CompanySize ;
+                     rdfs:label "number of employees"@en .
 
 
 ###  http://aiod.eu/data/offered_by
 :offered_by rdf:type owl:ObjectProperty ;
             rdfs:domain :EducationalResource ;
             rdfs:range :Organisation ;
-            rdfs:comment "The Organisation which offers the Educational Asset." ;
+            rdfs:comment "The Organisation which offers the Educational Asset."@en ;
             rdfs:label "offered by"@en .
+
+
+###  http://aiod.eu/data/organisation_role
+:organisation_role rdf:type owl:ObjectProperty ;
+                   rdfs:domain :Organisation ;
+                   rdfs:range :OrganisationRole ;
+                   rdfs:comment "A role the Organisation plays in the AI value chain; multi-valued."@en ;
+                   rdfs:label "organisation role"@en .
+
+
+###  http://aiod.eu/data/organisation_size
+:organisation_size rdf:type owl:ObjectProperty ,
+                            owl:FunctionalProperty ;
+                   rdfs:domain :Organisation ;
+                   rdfs:range :OrganisationSize ;
+                   rdfs:comment "The size class of the Organisation under the EU SME definition; single-valued."@en ;
+                   rdfs:label "organisation size"@en .
 
 
 ###  http://aiod.eu/data/organisation_type
 :organisation_type rdf:type owl:ObjectProperty ;
                    rdfs:domain :Organisation ;
                    rdfs:range :OrganisationType ;
+                   rdfs:comment "The legal nature of the Organisation, drawn from the OrganisationType concept scheme. Intended to be single-valued (one type per organisation); a functional axiom is deferred until legacy multi-valued records are migrated."@en ;
                    rdfs:label "organisation type"@en .
 
 
@@ -549,7 +656,7 @@ xsd:date rdf:type rdfs:Datatype .
 :organiser rdf:type owl:ObjectProperty ;
            rdfs:domain :Event ;
            rdfs:range :Agent ;
-           rdfs:comment "The entity organising the Event." ;
+           rdfs:comment "The entity organising the Event."@en ;
            rdfs:label "organiser"@en .
 
 
@@ -557,7 +664,7 @@ xsd:date rdf:type rdfs:Datatype .
 :os_requirement rdf:type owl:ObjectProperty ;
                 rdfs:domain :RunnableDistribution ;
                 rdfs:range :ComputationalRequirement ;
-                rdfs:comment "The operation system needed for the proper functioning of the Runannble Distribution." ;
+                rdfs:comment "The operating system needed for the proper functioning of the Runnable Distribution."@en ;
                 rdfs:label "os requirement"@en .
 
 
@@ -572,7 +679,7 @@ xsd:date rdf:type rdfs:Datatype .
 :parent_project rdf:type owl:ObjectProperty ;
                 rdfs:domain :OpenCallProject ;
                 rdfs:range :Project ;
-                rdfs:comment "The project that organised the Open Call process under which this project was funded." ;
+                rdfs:comment "The project that organised the Open Call process under which this project was funded."@en ;
                 rdfs:label "parent project"@en .
 
 
@@ -580,7 +687,7 @@ xsd:date rdf:type rdfs:Datatype .
 :part_of rdf:type owl:ObjectProperty ;
          rdfs:domain :AIResource ;
          rdfs:range :AIResource ;
-         rdfs:comment "A resource that is included as a part/component of this resource." ;
+         rdfs:comment "A resource of which this resource is a part or component."@en ;
          rdfs:label "part of"@en .
 
 
@@ -588,7 +695,7 @@ xsd:date rdf:type rdfs:Datatype .
 :participant rdf:type owl:ObjectProperty ;
              rdfs:domain :Project ;
              rdfs:range :Organisation ;
-             rdfs:comment "Member organisations of the project." ;
+             rdfs:comment "Member organisations of the project."@en ;
              rdfs:label "participant"@en .
 
 
@@ -596,7 +703,7 @@ xsd:date rdf:type rdfs:Datatype .
 :performer rdf:type owl:ObjectProperty ;
            rdfs:domain :Event ;
            rdfs:range :Agent ;
-           rdfs:comment "The entity participating in the Event." ;
+           rdfs:comment "The entity participating in the Event."@en ;
            rdfs:label "performer"@en .
 
 
@@ -604,7 +711,7 @@ xsd:date rdf:type rdfs:Datatype .
 :precedes rdf:type owl:ObjectProperty ;
           rdfs:domain :Operation ;
           rdfs:range :Operation ;
-          rdfs:comment "The previous Operation in the workflow execution step." ;
+          rdfs:comment "The previous Operation in the workflow execution step."@en ;
           rdfs:label "precedes"@en .
 
 
@@ -612,7 +719,7 @@ xsd:date rdf:type rdfs:Datatype .
 :prerequisite_knowledge rdf:type owl:ObjectProperty ;
                         rdfs:domain :EducationalResource ;
                         rdfs:range :ResearchArea ;
-                        rdfs:comment "The Research Area that learners should be familiar with before engaging with the Educational Asset." ;
+                        rdfs:comment "The Research Area that learners should be familiar with before engaging with the Educational Asset."@en ;
                         rdfs:label "prerequisite knowledge"@en .
 
 
@@ -620,14 +727,14 @@ xsd:date rdf:type rdfs:Datatype .
 :primary_language rdf:type owl:ObjectProperty ;
                   rdfs:domain :Agent ;
                   rdfs:range :Language ;
-                  rdfs:label "Primary Language"@en .
+                  rdfs:label "primary language"@en .
 
 
 ###  http://aiod.eu/data/produced
 :produced rdf:type owl:ObjectProperty ;
           rdfs:domain :Project ;
           rdfs:range :AIAsset ;
-          rdfs:comment "An AI asset produced in the context of the project." ;
+          rdfs:comment "An AI asset produced in the context of the project."@en ;
           rdfs:label "produced"@en .
 
 
@@ -635,15 +742,23 @@ xsd:date rdf:type rdfs:Datatype .
 :provider rdf:type owl:ObjectProperty ;
           rdfs:domain :Service ;
           rdfs:range :Agent ;
-          rdfs:comment "The entity that provides the Service." ;
+          rdfs:comment "The entity that provides the Service."@en ;
           rdfs:label "provider"@en .
+
+
+###  http://aiod.eu/data/publication_type
+:publication_type rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Publication ;
+                  rdfs:range :PublicationType ;
+                  rdfs:comment "The kind of publication (article, book chapter, etc.) drawn from the PublicationType concept scheme."@en ;
+                  rdfs:label "publication type"@en .
 
 
 ###  http://aiod.eu/data/refers_to
 :refers_to rdf:type owl:ObjectProperty ;
            rdfs:domain :SuccessStory ;
            rdfs:range :AIResource ;
-           rdfs:comment "An AIResource related to the entity." ;
+           rdfs:comment "An AIResource related to the entity."@en ;
            rdfs:label "refers to"@en .
 
 
@@ -655,7 +770,7 @@ xsd:date rdf:type rdfs:Datatype .
                                          )
                            ] ;
                rdfs:range :AIAsset ;
-               rdfs:comment "Indicates an AI Asset that is relevant to or associated with a given Event or News Item." ;
+               rdfs:comment "Indicates an AI Asset that is relevant to or associated with a given Event or News Item."@en ;
                rdfs:label "related asset"@en .
 
 
@@ -663,7 +778,7 @@ xsd:date rdf:type rdfs:Datatype .
 :related_experiment rdf:type owl:ObjectProperty ;
                     rdfs:domain :MLModel ;
                     rdfs:range :Experiment ;
-                    rdfs:comment "The experiment where the model was used." ;
+                    rdfs:comment "The experiment where the model was used."@en ;
                     rdfs:label "related experiment"@en .
 
 
@@ -671,7 +786,7 @@ xsd:date rdf:type rdfs:Datatype .
 :related_news rdf:type owl:ObjectProperty ;
               rdfs:domain :NewsItem ;
               rdfs:range :NewsItem ;
-              rdfs:comment "Other News entities related to this entity." ;
+              rdfs:comment "Other News entities related to this entity."@en ;
               rdfs:label "related news"@en .
 
 
@@ -683,8 +798,8 @@ xsd:date rdf:type rdfs:Datatype .
                                            )
                              ] ;
                  rdfs:range :Project ;
-                 rdfs:comment "a Project whose activities are relevant to or associated with the given Event or News Item." ;
-                 rdfs:label "project"@en .
+                 rdfs:comment "a Project whose activities are relevant to or associated with the given Event or News Item."@en ;
+                 rdfs:label "related project"@en .
 
 
 ###  http://aiod.eu/data/requires_competency_level
@@ -696,26 +811,27 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://aiod.eu/data/requires_solution_for
 :requires_solution_for rdf:type owl:ObjectProperty ;
-                       rdfs:domain :BusinessProblem ;
-                       rdfs:range :ResearchProblem ;
-                       rdfs:comment "Links a business problem to the research problem it depends on for resolution."@en ;
-                       rdfs:label "requires solution for"@en .
+                       owl:equivalentProperty :underlying_research_problem ;
+                       <http://purl.org/dc/terms/isReplacedBy> :underlying_research_problem ;
+                       rdfs:comment "Deprecated since v5.0; renamed to :underlying_research_problem. Kept so that data using the v4.0 IRI remains interpretable."@en ;
+                       rdfs:label "requires solution for (deprecated)"@en ;
+                       owl:deprecated "true"^^xsd:boolean .
 
 
 ###  http://aiod.eu/data/research_area
 :research_area rdf:type owl:ObjectProperty ;
                rdfs:domain :AIResource ;
                rdfs:range :ResearchArea ;
-               rdfs:comment "A research area under which the research problems remedied by the resource fall." ;
+               rdfs:comment "A research area under which the research problems remedied by the resource fall."@en ;
                rdfs:label "research area"@en .
 
 
 ###  http://aiod.eu/data/sameAs
 :sameAs rdf:type owl:ObjectProperty ;
-        rdfs:domain :AIoDConcept ;
-        rdfs:range :AIoDConcept ;
-        rdfs:comment "An equivalence relationship between entities." ;
-        rdfs:label "same as"@en .
+        <http://purl.org/dc/terms/isReplacedBy> :equivalent_to ;
+        rdfs:comment "Deprecated since v5.0; renamed to :equivalent_to. Kept so that data using the v4.0 IRI remains interpretable."@en ;
+        rdfs:label "sameAs (deprecated)"@en ;
+        owl:deprecated "true"^^xsd:boolean .
 
 
 ###  http://aiod.eu/data/scientific_domain
@@ -726,11 +842,38 @@ xsd:date rdf:type rdfs:Datatype .
                    rdfs:label "scientific domain"@en .
 
 
+###  http://aiod.eu/data/service_category
+:service_category rdf:type owl:ObjectProperty ,
+                           owl:FunctionalProperty ;
+                  rdfs:domain :Service ;
+                  rdfs:range :AIServiceCategory ;
+                  rdfs:comment "The AI service category of the Service, drawn from the AIServiceCategory concept scheme."@en ;
+                  rdfs:label "service category"@en .
+
+
+###  http://aiod.eu/data/service_status
+:service_status rdf:type owl:ObjectProperty ,
+                         owl:FunctionalProperty ;
+                rdfs:domain :Service ;
+                rdfs:range <http://www.w3.org/2004/02/skos/core#Concept> ;
+                rdfs:comment "The current state of the service."@en ;
+                rdfs:label "service status"@en .
+
+
+###  http://aiod.eu/data/service_type
+:service_type rdf:type owl:ObjectProperty ,
+                       owl:FunctionalProperty ;
+              rdfs:domain :Service ;
+              rdfs:range <http://www.w3.org/2004/02/skos/core#Concept> ;
+              rdfs:comment "The type of the Service."@en ;
+              rdfs:label "service type"@en .
+
+
 ###  http://aiod.eu/data/showcase
 :showcase rdf:type owl:ObjectProperty ;
           rdfs:domain :SuccessStory ;
           rdfs:range :Multimedia ;
-          rdfs:comment "The Multimedia that demonstrates the achievements of the SuccessStory." ;
+          rdfs:comment "The Multimedia that demonstrates the achievements of the SuccessStory."@en ;
           rdfs:label "showcase"@en .
 
 
@@ -738,7 +881,7 @@ xsd:date rdf:type rdfs:Datatype .
 :size rdf:type owl:ObjectProperty ;
       rdfs:domain :Dataset ;
       rdfs:range :Size ;
-      rdfs:comment "The size of the Dataset in the unit specified by the associated Size entity." ;
+      rdfs:comment "The size of the Dataset in the unit specified by the associated Size entity."@en ;
       rdfs:label "size"@en .
 
 
@@ -746,8 +889,8 @@ xsd:date rdf:type rdfs:Datatype .
 :software_dependency rdf:type owl:ObjectProperty ;
                      rdfs:domain :RunnableDistribution ;
                      rdfs:range :AIAsset ;
-                     rdfs:comment "The AIAsset that is necessary fot the Runnable Distribution to operate." ;
-                     rdfs:label "software depedency"@en .
+                     rdfs:comment "The AIAsset that is necessary for the Runnable Distribution to operate."@en ;
+                     rdfs:label "software dependency"@en .
 
 
 ###  http://aiod.eu/data/spatial_coverage
@@ -770,6 +913,14 @@ xsd:date rdf:type rdfs:Datatype .
          rdfs:label "storage"@en .
 
 
+###  http://aiod.eu/data/storage_type
+:storage_type rdf:type owl:ObjectProperty ,
+                       owl:FunctionalProperty ;
+              rdfs:domain :Storage ;
+              rdfs:range <http://www.w3.org/2004/02/skos/core#Concept> ;
+              rdfs:label "storage type"@en .
+
+
 ###  http://aiod.eu/data/targets_educational_level
 :targets_educational_level rdf:type owl:ObjectProperty ;
                            rdfs:domain :EducationalResource ;
@@ -781,8 +932,17 @@ xsd:date rdf:type rdfs:Datatype .
 :taught_by rdf:type owl:ObjectProperty ;
            rdfs:domain :EducationalResource ;
            rdfs:range :Person ;
-           rdfs:comment "The Person responsible for teaching the Educational Asset." ;
+           rdfs:comment "The Person responsible for teaching the Educational Asset."@en ;
            rdfs:label "taught by"@en .
+
+
+###  http://aiod.eu/data/training_status
+:training_status rdf:type owl:ObjectProperty ,
+                          owl:FunctionalProperty ;
+                 rdfs:domain :MLModel ;
+                 rdfs:range <http://www.w3.org/2004/02/skos/core#Concept> ;
+                 rdfs:comment "The training process's progress."@en ;
+                 rdfs:label "training status"@en .
 
 
 ###  http://aiod.eu/data/turnover
@@ -797,15 +957,34 @@ xsd:date rdf:type rdfs:Datatype .
 :under_classification rdf:type owl:ObjectProperty ;
                       rdfs:domain :EducationalResource ;
                       rdfs:range :Classification ;
-                      rdfs:comment "The Classification Scheme under which the Educational Asset is classified." ;
+                      rdfs:comment "The Classification Scheme under which the Educational Asset is classified."@en ;
                       rdfs:label "under classification"@en .
+
+
+###  http://aiod.eu/data/underlies
+:underlies rdf:type owl:ObjectProperty ;
+           owl:inverseOf :underlying_research_problem ;
+           rdfs:domain :ResearchProblem ;
+           rdfs:range :BusinessProblem ;
+           rdfs:comment "Indicates the Business Problems whose resolution depends on solving this Research Problem. Inverse of :underlying_research_problem."@en ;
+           rdfs:label "underlies"@en .
+
+
+###  http://aiod.eu/data/underlying_research_problem
+:underlying_research_problem rdf:type owl:ObjectProperty ;
+                             rdfs:domain :BusinessProblem ;
+                             rdfs:range :ResearchProblem ;
+                             rdfs:comment "Links a Business Problem to a Research Problem whose resolution is a prerequisite for solving the business problem. Both sides are skos:Concept individuals in the corresponding AIoD taxonomy schemes."@en ;
+                             rdfs:label "underlying research problem"@en ;
+                             rdfs:seeAlso :addresses ,
+                                          :faces .
 
 
 ###  http://aiod.eu/data/used
 :used rdf:type owl:ObjectProperty ;
       rdfs:domain :Project ;
       rdfs:range :AIAsset ;
-      rdfs:comment "An AI asset used in the context of the project." ;
+      rdfs:comment "An AI asset used in the context of the project."@en ;
       rdfs:label "used"@en .
 
 
@@ -813,15 +992,17 @@ xsd:date rdf:type rdfs:Datatype .
 :uses rdf:type owl:ObjectProperty ;
       rdfs:domain :Solution ;
       rdfs:range :Approach ;
-      rdfs:comment "A Solution utilizes a specific Approach to solve a problem." ;
-      rdfs:label "uses"@en .
+      rdfs:comment "Indicates the Approach (AI technique family) that a Solution pattern employs. Solution → Approach edge in the Sector → Function → Problem → Solution → Approach conceptualisation."@en ;
+      rdfs:label "uses"@en ;
+      rdfs:seeAlso :addresses ,
+                   :applies .
 
 
 ###  http://aiod.eu/data/uses_asset
 :uses_asset rdf:type owl:ObjectProperty ;
             rdfs:domain :WorkflowExecutionStep ;
             rdfs:range :AIAsset ;
-            rdfs:comment "The AIAsset which is used for the execution of each step of the workflow." ;
+            rdfs:comment "The AIAsset which is used for the execution of each step of the workflow."@en ;
             rdfs:label "uses asset"@en .
 
 
@@ -833,7 +1014,7 @@ xsd:date rdf:type rdfs:Datatype .
                                         )
                           ] ;
               rdfs:range :Dataset ;
-              rdfs:comment "A Dataset used for the execution of the experiment or the Runnable Distribution." ;
+              rdfs:comment "A Dataset used for the execution of the experiment or the Runnable Distribution."@en ;
               rdfs:label "uses dataset"@en .
 
 
@@ -841,7 +1022,7 @@ xsd:date rdf:type rdfs:Datatype .
 :uses_distribution rdf:type owl:ObjectProperty ;
                    rdfs:domain :WorkflowStep ;
                    rdfs:range :Distribution ;
-                   rdfs:comment "The specification of how data are distributed within the step." ;
+                   rdfs:comment "The specification of how data are distributed within the step."@en ;
                    rdfs:label "uses distribution"@en .
 
 
@@ -860,7 +1041,7 @@ xsd:date rdf:type rdfs:Datatype .
                                       )
                         ] ;
             rdfs:range :MLModel ;
-            rdfs:comment "A ML Model that is utilized during the execution of an Experiment or Runnable Distribution." ;
+            rdfs:comment "A ML Model that is utilized during the execution of an Experiment or Runnable Distribution."@en ;
             rdfs:label "uses model"@en .
 
 
@@ -868,8 +1049,30 @@ xsd:date rdf:type rdfs:Datatype .
 :uses_resource rdf:type owl:ObjectProperty ;
                rdfs:domain :EducationalResource ;
                rdfs:range :AIResource ;
-               rdfs:comment "The AIResource used during the learning experience." ;
+               rdfs:comment "The AIResource used during the learning experience."@en ;
                rdfs:label "uses resource"@en .
+
+
+###  http://aiod.eu/data/with_network_role
+:with_network_role rdf:type owl:ObjectProperty ;
+                   rdfs:domain :NetworkMembership ;
+                   rdfs:range <http://www.w3.org/2004/02/skos/core#Concept> ;
+                   rdfs:label "with network role"@en .
+
+
+###  http://aiod.eu/data/workflow_execution_status
+:workflow_execution_status rdf:type owl:ObjectProperty ;
+                           rdfs:domain :WorkflowExecution ;
+                           rdfs:range <http://www.w3.org/2004/02/skos/core#Concept> ;
+                           rdfs:comment "The current execution status of the workflow."@en ;
+                           rdfs:label "workflow execution status"@en .
+
+
+###  http://aiod.eu/data/workflow_step_type
+:workflow_step_type rdf:type owl:ObjectProperty ;
+                    rdfs:domain :WorkflowStep ;
+                    rdfs:range <http://www.w3.org/2004/02/skos/core#Concept> ;
+                    rdfs:label "workflow step type"@en .
 
 
 #################################################################
@@ -881,7 +1084,7 @@ xsd:date rdf:type rdfs:Datatype .
                          owl:FunctionalProperty ;
                 rdfs:domain :Course ;
                 rdfs:range xsd:string ;
-                rdfs:comment "The academic level for which the lesson is designed." ;
+                rdfs:comment "The academic level for which the lesson is designed."@en ;
                 rdfs:label "academic level"@en .
 
 
@@ -899,7 +1102,7 @@ xsd:date rdf:type rdfs:Datatype .
                        owl:FunctionalProperty ;
               rdfs:domain :Organisation ;
               rdfs:range xsd:string ;
-              rdfs:comment "A description of how the organization is positioned in the AI ecosystem," ;
+              rdfs:comment "A description of how the organization is positioned in the AI ecosystem."@en ;
               rdfs:label "ai relevance"@en .
 
 
@@ -907,7 +1110,7 @@ xsd:date rdf:type rdfs:Datatype .
 :alternate_name rdf:type owl:DatatypeProperty ;
                 rdfs:domain :AIResource ;
                 rdfs:range xsd:string ;
-                rdfs:comment "An alternative name commonly used for the resource in place of its name." ;
+                rdfs:comment "An alternative name commonly used for the resource in place of its name."@en ;
                 rdfs:label "alternative name"@en .
 
 
@@ -916,7 +1119,7 @@ xsd:date rdf:type rdfs:Datatype .
                                owl:FunctionalProperty ;
                       rdfs:domain :NewsItem ;
                       rdfs:range xsd:string ;
-                      rdfs:comment "A secondary headline that provides additional analysis to the news item." ;
+                      rdfs:comment "A secondary headline that provides additional analysis to the news item."@en ;
                       rdfs:label "alternative headline"@en .
 
 
@@ -925,7 +1128,7 @@ xsd:date rdf:type rdfs:Datatype .
                            owl:FunctionalProperty ;
                   rdfs:domain :Multimedia ;
                   rdfs:range xsd:string ;
-                  rdfs:comment "A textual description of the entity for accessibility purposes." ;
+                  rdfs:comment "A textual description of the entity for accessibility purposes."@en ;
                   rdfs:label "alternative text"@en .
 
 
@@ -952,7 +1155,7 @@ xsd:date rdf:type rdfs:Datatype .
                             owl:FunctionalProperty ;
                    rdfs:domain :FundingOpportunity ;
                    rdfs:range xsd:anyURI ;
-                   rdfs:comment "The location where sites the original announcement." ;
+                   rdfs:comment "The web page where the original announcement is published."@en ;
                    rdfs:label "announcement page"@en .
 
 
@@ -960,7 +1163,7 @@ xsd:date rdf:type rdfs:Datatype .
 :award rdf:type owl:DatatypeProperty ;
        rdfs:domain :SuccessStory ;
        rdfs:range xsd:string ;
-       rdfs:comment "A description of any award associated with the SuccessStory." ;
+       rdfs:comment "A description of any award associated with the SuccessStory."@en ;
        rdfs:label "award"@en .
 
 
@@ -968,7 +1171,7 @@ xsd:date rdf:type rdfs:Datatype .
 :badge rdf:type owl:DatatypeProperty ;
        rdfs:domain :Experiment ;
        rdfs:range xsd:anyURI ;
-       rdfs:comment "A reproducibility badge related to the Experiment." ;
+       rdfs:comment "A reproducibility badge related to the Experiment."@en ;
        rdfs:label "badge"@en .
 
 
@@ -981,7 +1184,7 @@ xsd:date rdf:type rdfs:Datatype .
                                     )
                       ] ;
           rdfs:range xsd:string ;
-          rdfs:comment "The checksum value used to verify the content of the Distribution or Workflow Execution." ;
+          rdfs:comment "The checksum value used to verify the content of the Distribution or Workflow Execution."@en ;
           rdfs:label "checksum"@en .
 
 
@@ -990,7 +1193,7 @@ xsd:date rdf:type rdfs:Datatype .
                              owl:FunctionalProperty ;
                     rdfs:domain :Distribution ;
                     rdfs:range xsd:string ;
-                    rdfs:comment "The algorithm used to calculate the cheksum value." ;
+                    rdfs:comment "The algorithm used to calculate the checksum value."@en ;
                     rdfs:label "checksum algorithm"@en .
 
 
@@ -1021,7 +1224,7 @@ xsd:date rdf:type rdfs:Datatype .
 :classification_scheme rdf:type owl:DatatypeProperty ;
                        rdfs:domain :Classification ;
                        rdfs:range xsd:anyURI ;
-                       rdfs:comment "The URL where is located the classification sheme used for categorization." ;
+                       rdfs:comment "The URL where the classification scheme used for categorisation is located."@en ;
                        rdfs:label "classification scheme"@en .
 
 
@@ -1043,7 +1246,7 @@ xsd:date rdf:type rdfs:Datatype .
                                         )
                           ] ;
               rdfs:range xsd:dateTime ;
-              rdfs:comment "The end date of the application for the Funding Opportunity or the Job Announcement." ;
+              rdfs:comment "The end date of the application for the Funding Opportunity or the Job Announcement."@en ;
               rdfs:label "closing date"@en .
 
 
@@ -1052,7 +1255,7 @@ xsd:date rdf:type rdfs:Datatype .
                               owl:FunctionalProperty ;
                      rdfs:domain :RunnableDistribution ;
                      rdfs:range xsd:string ;
-                     rdfs:comment "A description of the procedure of compilation." ;
+                     rdfs:comment "A description of the procedure of compilation."@en ;
                      rdfs:label "compilation process"@en .
 
 
@@ -1061,24 +1264,33 @@ xsd:date rdf:type rdfs:Datatype .
                                 owl:FunctionalProperty ;
                        rdfs:domain :RunnableDistribution ;
                        rdfs:range xsd:integer ;
-                       rdfs:comment "The time in millisecond required to complete the compilation." ;
+                       rdfs:comment "The time in millisecond required to complete the compilation."@en ;
                        rdfs:label "compilation time msec"@en .
 
 
 ###  http://aiod.eu/data/computationa_asset_type
-:computationa_asset_type rdf:type owl:DatatypeProperty ,
-                                  owl:FunctionalProperty ;
-                         rdfs:domain :ComputationalAsset ;
-                         rdfs:range xsd:string ;
-                         rdfs:comment "The type a computational asset can have."@en ;
-                         rdfs:label "computational asset type"@en .
+:computationa_asset_type rdf:type owl:DatatypeProperty ;
+                         owl:equivalentProperty :computational_asset_type ;
+                         <http://purl.org/dc/terms/isReplacedBy> :computational_asset_type ;
+                         rdfs:comment "Deprecated since v5.0; renamed to :computational_asset_type. Kept so that data using the v4.0 IRI remains interpretable."@en ;
+                         rdfs:label "computationa asset type (deprecated)"@en ;
+                         owl:deprecated "true"^^xsd:boolean .
+
+
+###  http://aiod.eu/data/computational_asset_type
+:computational_asset_type rdf:type owl:DatatypeProperty ,
+                                   owl:FunctionalProperty ;
+                          rdfs:domain :ComputationalAsset ;
+                          rdfs:range xsd:string ;
+                          rdfs:comment "The type a computational asset can have."@en ;
+                          rdfs:label "computational asset type"@en .
 
 
 ###  http://aiod.eu/data/computational_requirement_architecture
 :computational_requirement_architecture rdf:type owl:DatatypeProperty ;
                                         rdfs:domain :ComputationalRequirement ;
                                         rdfs:range xsd:string ;
-                                        rdfs:comment "The underlaying design of the computer system required for the task to run."@en ;
+                                        rdfs:comment "The underlying design of the computer system required for the task to run."@en ;
                                         rdfs:label "computational requirement architecture"@en .
 
 
@@ -1086,9 +1298,8 @@ xsd:date rdf:type rdfs:Datatype .
 :conditions rdf:type owl:DatatypeProperty ;
             rdfs:domain :Service ;
             rdfs:range xsd:string ;
-            rdfs:comment "The terms, rules, or constraints under which the service is offered or operates." ;
-            rdfs:label "conditions"@en ;
-            owl:deprecated "true"^^xsd:boolean .
+            rdfs:comment "The terms, rules, or constraints under which the service is offered or operates."@en ;
+            rdfs:label "conditions"@en .
 
 
 ###  http://aiod.eu/data/configuration_standard
@@ -1097,11 +1308,6 @@ xsd:date rdf:type rdfs:Datatype .
                         rdfs:range xsd:string ;
                         rdfs:comment "The specification used to define or execute a workflow step."@en ;
                         rdfs:label "configuration standard"@en .
-
-
-###  http://aiod.eu/data/content
-:content rdf:type owl:DatatypeProperty ,
-                  owl:FunctionalProperty .
 
 
 ###  http://aiod.eu/data/content_size_kb
@@ -1113,7 +1319,7 @@ xsd:date rdf:type rdfs:Datatype .
                                            )
                              ] ;
                  rdfs:range xsd:integer ;
-                 rdfs:comment "TThe size of the Distribution or Multimedia content in kilobytes (KB)." ;
+                 rdfs:comment "The size of the Distribution or Multimedia content in kilobytes (KB)."@en ;
                  rdfs:label "content size kb"@en .
 
 
@@ -1121,7 +1327,7 @@ xsd:date rdf:type rdfs:Datatype .
 :content_url rdf:type owl:DatatypeProperty ;
              rdfs:domain :Distribution ;
              rdfs:range xsd:anyURI ;
-             rdfs:comment "The URL where the content associated with the Distribution can be accessed." ;
+             rdfs:comment "The URL where the content associated with the Distribution can be accessed."@en ;
              rdfs:label "content url"@en .
 
 
@@ -1130,7 +1336,7 @@ xsd:date rdf:type rdfs:Datatype .
                        owl:FunctionalProperty ;
               rdfs:domain :OpenCallProject ;
               rdfs:range xsd:decimal ;
-              rdfs:comment "The exact amount of money allocated to the project." ;
+              rdfs:comment "The exact amount of money allocated to the project."@en ;
               rdfs:label "contribution"@en .
 
 
@@ -1148,14 +1354,15 @@ xsd:date rdf:type rdfs:Datatype .
                owl:FunctionalProperty ;
       rdfs:domain :EducationalResource ;
       rdfs:range xsd:decimal ;
-      rdfs:comment "The financial cost of the Educational Asset. (currency)" ;
+      rdfs:comment "The financial cost of the Educational Asset. (currency)."@en ;
       rdfs:label "cost"@en .
 
 
 ###  http://aiod.eu/data/coverage
 :coverage rdf:type owl:DatatypeProperty ;
           rdfs:domain :Service ;
-          rdfs:comment "The geographical coverage of the Service." ;
+          rdfs:range xsd:string ;
+          rdfs:comment "The geographical coverage of the Service."@en ;
           rdfs:label "coverage"@en .
 
 
@@ -1177,14 +1384,6 @@ xsd:date rdf:type rdfs:Datatype .
          rdfs:label "credits"@en .
 
 
-###  http://aiod.eu/data/dataset_type
-:dataset_type rdf:type owl:DatatypeProperty ;
-              rdfs:domain :Dataset ;
-              rdfs:range xsd:string ;
-              rdfs:comment "The type of dataset according to possibly different classification schemes."@en ;
-              rdfs:label "dataset type"@en .
-
-
 ###  http://aiod.eu/data/date_created
 :date_created rdf:type owl:DatatypeProperty ,
                        owl:FunctionalProperty ;
@@ -1194,7 +1393,7 @@ xsd:date rdf:type rdfs:Datatype .
                                         )
                           ] ;
               rdfs:range xsd:dateTime ;
-              rdfs:comment "The date of creation for the AI asset or the Distribution." ;
+              rdfs:comment "The date of creation for the AI asset or the Distribution."@en ;
               rdfs:label "date created"@en .
 
 
@@ -1203,7 +1402,7 @@ xsd:date rdf:type rdfs:Datatype .
                        owl:FunctionalProperty ;
               rdfs:domain :Organisation ;
               rdfs:range xsd:dateTime ;
-              rdfs:comment "The date of Organisation's foundation." ;
+              rdfs:comment "The date of Organisation's foundation."@en ;
               rdfs:label "date founded"@en .
 
 
@@ -1212,8 +1411,8 @@ xsd:date rdf:type rdfs:Datatype .
                         owl:FunctionalProperty ;
                rdfs:domain :Distribution ;
                rdfs:range xsd:dateTime ;
-               rdfs:comment "The date when the Distribution was modified." ;
-               rdfs:label "date motdified"@en .
+               rdfs:comment "The date when the Distribution was modified."@en ;
+               rdfs:label "date modified"@en .
 
 
 ###  http://aiod.eu/data/date_published
@@ -1225,7 +1424,7 @@ xsd:date rdf:type rdfs:Datatype .
                                           )
                             ] ;
                 rdfs:range xsd:dateTime ;
-                rdfs:comment "The date of publication (broader availability) for the AI asset or the Distribution." ;
+                rdfs:comment "The date of publication (broader availability) for the AI asset or the Distribution."@en ;
                 rdfs:label "date published"@en .
 
 
@@ -1234,7 +1433,7 @@ xsd:date rdf:type rdfs:Datatype .
                              owl:FunctionalProperty ;
                     rdfs:domain :RunnableDistribution ;
                     rdfs:range xsd:string ;
-                    rdfs:comment "A description of the procedure involved in deploying the Runnable Distribution." ;
+                    rdfs:comment "A description of the procedure involved in deploying the Runnable Distribution."@en ;
                     rdfs:label "deployment process"@en .
 
 
@@ -1243,7 +1442,7 @@ xsd:date rdf:type rdfs:Datatype .
                                owl:FunctionalProperty ;
                       rdfs:domain :RunnableDistribution ;
                       rdfs:range xsd:integer ;
-                      rdfs:comment "The time in millisecond required for the deployment." ;
+                      rdfs:comment "The time in millisecond required for the deployment."@en ;
                       rdfs:label "deployment time msec"@en .
 
 
@@ -1251,17 +1450,15 @@ xsd:date rdf:type rdfs:Datatype .
 :description rdf:type owl:DatatypeProperty ,
                       owl:FunctionalProperty ;
              rdfs:domain :AIResource ;
-             rdfs:range xsd:string ;
-             rdfs:comment "A usually short informative text on the resource." ;
-             rdfs:label "description"@en .
+             rdfs:range xsd:string .
 
 
 ###  http://aiod.eu/data/educational_level
 :educational_level rdf:type owl:DatatypeProperty ;
-                   rdfs:domain :EducationalResource ;
-                   rdfs:range xsd:string ;
-                   rdfs:comment "The educational level that the educational asset is designed for." ;
-                   rdfs:label "educational level"@en .
+                   <http://purl.org/dc/terms/isReplacedBy> :targets_educational_level ;
+                   rdfs:comment "Deprecated since v5.0; renamed to :targets_educational_level. Kept so that data using the v4.0 IRI remains interpretable."@en ;
+                   rdfs:label "educational level (deprecated)"@en ;
+                   owl:deprecated "true"^^xsd:boolean .
 
 
 ###  http://aiod.eu/data/elevation_m
@@ -1269,7 +1466,7 @@ xsd:date rdf:type rdfs:Datatype .
                       owl:FunctionalProperty ;
              rdfs:domain :Location ;
              rdfs:range xsd:decimal ;
-             rdfs:comment "The elevation in metres of a Location." ;
+             rdfs:comment "The elevation in metres of a Location."@en ;
              rdfs:label "elevation m"@en .
 
 
@@ -1277,7 +1474,7 @@ xsd:date rdf:type rdfs:Datatype .
 :email rdf:type owl:DatatypeProperty ;
        rdfs:domain :ContactDetails ;
        rdfs:range xsd:string ;
-       rdfs:comment "The email address associated with the ContactDetails." ;
+       rdfs:comment "The email address associated with the ContactDetails."@en ;
        rdfs:label "email"@en .
 
 
@@ -1286,7 +1483,7 @@ xsd:date rdf:type rdfs:Datatype .
                           owl:FunctionalProperty ;
                  rdfs:domain :Distribution ;
                  rdfs:range xsd:string ;
-                 rdfs:comment "The encoding format used for the representation of the content." ;
+                 rdfs:comment "The encoding format used for the representation of the content."@en ;
                  rdfs:label "encoding format"@en .
 
 
@@ -1308,7 +1505,7 @@ xsd:date rdf:type rdfs:Datatype .
                    owl:FunctionalProperty ;
           rdfs:domain :WorkflowExecution ;
           rdfs:range xsd:dateTime ;
-          rdfs:comment "The end date of execution." ;
+          rdfs:comment "The end date of execution."@en ;
           rdfs:label "end time"@en .
 
 
@@ -1317,7 +1514,7 @@ xsd:date rdf:type rdfs:Datatype .
                               owl:FunctionalProperty ;
                      rdfs:domain :EducationalResource ;
                      rdfs:range xsd:dateTime ;
-                     rdfs:comment "The final date for which applications for enrolling are accepted." ;
+                     rdfs:comment "The final date for which applications for enrolling are accepted."@en ;
                      rdfs:label "enrollment end date"@en .
 
 
@@ -1326,7 +1523,7 @@ xsd:date rdf:type rdfs:Datatype .
                                 owl:FunctionalProperty ;
                        rdfs:domain :EducationalResource ;
                        rdfs:range xsd:dateTime ;
-                       rdfs:comment "The date from when applications for enrolling can be applied." ;
+                       rdfs:comment "The date from when applications for enrolling can be applied."@en ;
                        rdfs:label "enrollment start date"@en .
 
 
@@ -1335,7 +1532,7 @@ xsd:date rdf:type rdfs:Datatype .
                         owl:FunctionalProperty ;
                rdfs:domain :AIoDEntry ;
                rdfs:range xsd:dateTime ;
-               rdfs:comment "The date when the entry was first created within the platform." ;
+               rdfs:comment "The date when the entry was first created within the platform."@en ;
                rdfs:label "entry created"@en .
 
 
@@ -1344,7 +1541,7 @@ xsd:date rdf:type rdfs:Datatype .
                           owl:FunctionalProperty ;
                  rdfs:domain :AIoDEntry ;
                  rdfs:range xsd:dateTime ;
-                 rdfs:comment "The date when the entry was published within the platform." ;
+                 rdfs:comment "The date when the entry was published within the platform."@en ;
                  rdfs:label "entry published"@en .
 
 
@@ -1352,7 +1549,7 @@ xsd:date rdf:type rdfs:Datatype .
 :eu_contribution rdf:type owl:DatatypeProperty ;
                  rdfs:domain :ECProject ;
                  rdfs:range xsd:decimal ;
-                 rdfs:comment "The exact amount of money allocated by the European Commision to the project." ;
+                 rdfs:comment "The exact amount of money allocated by the European Commission to the project."@en ;
                  rdfs:label "eu contribution"@en .
 
 
@@ -1360,7 +1557,7 @@ xsd:date rdf:type rdfs:Datatype .
 :evidence rdf:type owl:DatatypeProperty ;
           rdfs:domain :SuccessStory ;
           rdfs:range xsd:string ;
-          rdfs:comment "A description that showcases proof or supporting information validating the success." ;
+          rdfs:comment "A description that showcases proof or supporting information validating the success."@en ;
           rdfs:label "evidence"@en .
 
 
@@ -1369,7 +1566,7 @@ xsd:date rdf:type rdfs:Datatype .
                               owl:FunctionalProperty ;
                      rdfs:domain :RunnableDistribution ;
                      rdfs:range xsd:integer ;
-                     rdfs:comment "The time in millisecond required for the execution of the Runnable Distribution." ;
+                     rdfs:comment "The time in millisecond required for the execution of the Runnable Distribution."@en ;
                      rdfs:label "execution time msec"@en .
 
 
@@ -1378,7 +1575,7 @@ xsd:date rdf:type rdfs:Datatype .
                                        owl:FunctionalProperty ;
                               rdfs:domain :Experiment ;
                               rdfs:range xsd:string ;
-                              rdfs:comment "Human-readable details of parameters used during a successful run of the experiment." ;
+                              rdfs:comment "Human-readable details of parameters used during a successful run of the experiment."@en ;
                               rdfs:label "exemplary execution settings"@en .
 
 
@@ -1387,7 +1584,7 @@ xsd:date rdf:type rdfs:Datatype .
                            owl:FunctionalProperty ;
                   rdfs:domain :EducationalResource ;
                   rdfs:range xsd:string ;
-                  rdfs:comment "The description of what expected knowledge the participants should acquire." ;
+                  rdfs:comment "The description of what expected knowledge the participants should acquire."@en ;
                   rdfs:label "expected outcome"@en .
 
 
@@ -1396,7 +1593,7 @@ xsd:date rdf:type rdfs:Datatype .
                                 owl:FunctionalProperty ;
                        rdfs:domain :Experiment ;
                        rdfs:range xsd:string ;
-                       rdfs:comment "A description of the process involved in conducting the experiment." ;
+                       rdfs:comment "A description of the process involved in conducting the experiment."@en ;
                        rdfs:label "experimental workflow"@en .
 
 
@@ -1405,7 +1602,7 @@ xsd:date rdf:type rdfs:Datatype .
                        owl:FunctionalProperty ;
               rdfs:domain :ECProject ;
               rdfs:range xsd:string ;
-              rdfs:comment "The program/ grant under which the project received funding." ;
+              rdfs:comment "The program/ grant under which the project received funding."@en ;
               rdfs:label "funded under"@en .
 
 
@@ -1414,7 +1611,7 @@ xsd:date rdf:type rdfs:Datatype .
                        owl:FunctionalProperty ;
               rdfs:domain :ECProject ;
               rdfs:range xsd:string ;
-              rdfs:comment "A description of the proposals for research." ;
+              rdfs:comment "A description of the proposals for research."@en ;
               rdfs:label "funding call"@en .
 
 
@@ -1422,14 +1619,7 @@ xsd:date rdf:type rdfs:Datatype .
 :funding_link rdf:type owl:DatatypeProperty ;
               rdfs:domain :Project ;
               rdfs:range xsd:anyURI ;
-              rdfs:label "Funding Link"@en .
-
-
-###  http://aiod.eu/data/funding_opportunity_type
-:funding_opportunity_type rdf:type owl:DatatypeProperty ;
-                          rdfs:domain :FundingOpportunity ;
-                          rdfs:range xsd:string ;
-                          rdfs:label "funding opportunity type"@en .
+              rdfs:label "funding link"@en .
 
 
 ###  http://aiod.eu/data/funding_scheme
@@ -1437,46 +1627,60 @@ xsd:date rdf:type rdfs:Datatype .
                          owl:FunctionalProperty ;
                 rdfs:domain :ECProject ;
                 rdfs:range xsd:string ;
-                rdfs:comment "The funding shceme under which a ECProjec is financed." ;
+                rdfs:comment "The funding scheme under which an EC Project is financed."@en ;
                 rdfs:label "funding scheme"@en .
 
 
+###  http://aiod.eu/data/grant_number
+:grant_number rdf:type owl:DatatypeProperty ;
+              rdfs:domain :Project ;
+              rdfs:range xsd:string ;
+              rdfs:comment "The grant agreement or proposal number under which a project is funded (e.g. a Horizon Europe / Digital Europe Programme proposal number)."@en ;
+              rdfs:label "grant number"@en .
+
+
+###  http://aiod.eu/data/hardware_model
+:hardware_model rdf:type owl:DatatypeProperty ;
+                owl:equivalentProperty :model ;
+                rdf:type owl:FunctionalProperty ;
+                rdfs:domain :Storage ;
+                rdfs:range xsd:string ;
+                rdfs:label "hardware model"@en .
+
+
 ###  http://aiod.eu/data/has_isbn
-:has_isbn rdf:type owl:DatatypeProperty ,
-                   owl:FunctionalProperty ;
-          rdfs:domain :Publication ;
-          rdfs:range xsd:string ;
-          rdfs:comment "The International Standard Book Number, ISBN, used to identify published books or, more rarely, journal issues." ;
-          rdfs:label "has isbn"@en .
+:has_isbn rdf:type owl:DatatypeProperty ;
+          owl:equivalentProperty :isbn ;
+          <http://purl.org/dc/terms/isReplacedBy> :isbn ;
+          rdfs:comment "Deprecated since v5.0; renamed to :isbn. Kept so that data using the v4.0 IRI remains interpretable."@en ;
+          rdfs:label "has isbn (deprecated)"@en ;
+          owl:deprecated "true"^^xsd:boolean .
 
 
 ###  http://aiod.eu/data/has_issn
-:has_issn rdf:type owl:DatatypeProperty ,
-                   owl:FunctionalProperty ;
-          rdfs:domain :Publication ;
-          rdfs:range xsd:string ;
-          rdfs:comment "The International Standard Serial Number, ISSN, an identifer for serial publications." ;
-          rdfs:label "has issn"@en .
+:has_issn rdf:type owl:DatatypeProperty ;
+          owl:equivalentProperty :issn ;
+          <http://purl.org/dc/terms/isReplacedBy> :issn ;
+          rdfs:comment "Deprecated since v5.0; renamed to :issn. Kept so that data using the v4.0 IRI remains interpretable."@en ;
+          rdfs:label "has issn (deprecated)"@en ;
+          owl:deprecated "true"^^xsd:boolean .
 
 
 ###  http://aiod.eu/data/has_os
-:has_os rdf:type owl:DatatypeProperty ,
-                 owl:FunctionalProperty ;
-        rdfs:domain [ rdf:type owl:Class ;
-                      owl:unionOf ( :ComputationalAsset
-                                    :ComputationalRequirement
-                                  )
-                    ] ;
-        rdfs:range xsd:string ;
-        rdfs:comment "Operating system of the Computational Asset or required by the Computational Requirement."@en ;
-        rdfs:label "has os"@en .
+:has_os rdf:type owl:DatatypeProperty ;
+        owl:equivalentProperty :operating_system ;
+        <http://purl.org/dc/terms/isReplacedBy> :operating_system ;
+        rdfs:comment "Deprecated since v5.0; renamed to :operating_system. Kept so that data using the v4.0 IRI remains interpretable."@en ;
+        rdfs:label "has os (deprecated)"@en ;
+        owl:deprecated "true"^^xsd:boolean .
 
 
 ###  http://aiod.eu/data/headline
 :headline rdf:type owl:DatatypeProperty ;
+          rdfs:subPropertyOf <http://purl.org/dc/terms/title> ;
           rdfs:domain :NewsItem ;
           rdfs:range xsd:string ;
-          rdfs:comment "A short headline given to the news item." ;
+          rdfs:comment "A short headline given to the news item."@en ;
           rdfs:label "headline"@en .
 
 
@@ -1485,22 +1689,32 @@ xsd:date rdf:type rdfs:Datatype .
                     owl:FunctionalProperty ;
            rdfs:domain :Image ;
            rdfs:range xsd:integer ;
-           rdfs:comment "The height of an Image in pixels." ;
+           rdfs:comment "The height of an Image in pixels."@en ;
            rdfs:label "height px"@en .
+
+
+###  http://aiod.eu/data/homepage
+:homepage rdf:type owl:DatatypeProperty ,
+                   owl:FunctionalProperty ;
+          rdfs:domain :AIResource ;
+          rdfs:range xsd:anyURI ;
+          rdfs:comment "The main web page of the resource."@en ;
+          rdfs:label "homepage"@en .
 
 
 ###  http://aiod.eu/data/honorific
 :honorific rdf:type owl:DatatypeProperty ;
            rdfs:domain :Person ;
            rdfs:range xsd:string ;
-           rdfs:label "Honorific Title"@en .
+           rdfs:label "honorific title"@en .
 
 
 ###  http://aiod.eu/data/identifier
 :identifier rdf:type owl:DatatypeProperty ;
+            rdfs:subPropertyOf <http://purl.org/dc/terms/identifier> ;
             rdfs:domain :AIoDConcept ;
-            rdfs:range xsd:integer ;
-            rdfs:comment "A unique identifier for the Entity." ;
+            rdfs:range xsd:string ;
+            rdfs:comment "A unique identifier for the Entity."@en ;
             rdfs:label "identifier"@en .
 
 
@@ -1508,15 +1722,8 @@ xsd:date rdf:type rdfs:Datatype .
 :includes_external_reference rdf:type owl:DatatypeProperty ;
                              rdfs:domain :ResourceBundle ;
                              rdfs:range xsd:anyURI ;
-                             rdfs:comment "An element included in the bundle that is not currently found in the AIoD Platform." ;
+                             rdfs:comment "An element included in the bundle that is not currently found in the AIoD Platform."@en ;
                              rdfs:label "includes external reference"@en .
-
-
-###  http://aiod.eu/data/involvement_level
-:involvement_level rdf:type owl:DatatypeProperty ;
-                   rdfs:domain :InvolvementLevel ;
-                   rdfs:range xsd:string ;
-                   rdfs:comment "involvement level"@en .
 
 
 ###  http://aiod.eu/data/is_aggregated_component
@@ -1526,12 +1733,30 @@ xsd:date rdf:type rdfs:Datatype .
                          rdfs:label "is aggregated component"@en .
 
 
+###  http://aiod.eu/data/isbn
+:isbn rdf:type owl:DatatypeProperty ,
+               owl:FunctionalProperty ;
+      rdfs:domain :Publication ;
+      rdfs:range xsd:string ;
+      rdfs:comment "The International Standard Book Number, ISBN, used to identify published books or, more rarely, journal issues."@en ;
+      rdfs:label "isbn"@en .
+
+
+###  http://aiod.eu/data/issn
+:issn rdf:type owl:DatatypeProperty ,
+               owl:FunctionalProperty ;
+      rdfs:domain :Publication ;
+      rdfs:range xsd:string ;
+      rdfs:comment "The International Standard Serial Number, ISSN, an identifer for serial publications."@en ;
+      rdfs:label "issn"@en .
+
+
 ###  http://aiod.eu/data/job_title
 :job_title rdf:type owl:DatatypeProperty ,
                     owl:FunctionalProperty ;
            rdfs:domain :JobAnnouncement ;
            rdfs:range xsd:string ;
-           rdfs:comment "A description of the role." ;
+           rdfs:comment "A description of the role."@en ;
            rdfs:label "job title"@en .
 
 
@@ -1546,9 +1771,10 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://aiod.eu/data/keyword
 :keyword rdf:type owl:DatatypeProperty ;
+         rdfs:subPropertyOf <http://www.w3.org/ns/dcat#keyword> ;
          rdfs:domain :AIResource ;
          rdfs:range xsd:string ;
-         rdfs:comment "Terms or phrases providing additional context for the resource." ;
+         rdfs:comment "Terms or phrases providing additional context for the resource."@en ;
          rdfs:label "keyword"@en .
 
 
@@ -1557,7 +1783,7 @@ xsd:date rdf:type rdfs:Datatype .
                    owl:FunctionalProperty ;
           rdfs:domain :Location ;
           rdfs:range xsd:decimal ;
-          rdfs:comment "The latitude of a Location." ;
+          rdfs:comment "The latitude of a Location."@en ;
           rdfs:label "latitude"@en .
 
 
@@ -1566,7 +1792,7 @@ xsd:date rdf:type rdfs:Datatype .
                      owl:FunctionalProperty ;
             rdfs:domain :Organisation ;
             rdfs:range xsd:string ;
-            rdfs:comment "The authoritative name of the Organisation used in legal documents." ;
+            rdfs:comment "The authoritative name of the Organisation used in legal documents."@en ;
             rdfs:label "legal name"@en .
 
 
@@ -1575,7 +1801,7 @@ xsd:date rdf:type rdfs:Datatype .
                   owl:FunctionalProperty ;
          rdfs:domain :AIAsset ;
          rdfs:range xsd:anyURI ;
-         rdfs:comment "A legal document giving official permission to do something with the resource." ;
+         rdfs:comment "A legal document giving official permission to do something with the resource."@en ;
          rdfs:label "licence"@en .
 
 
@@ -1584,7 +1810,7 @@ xsd:date rdf:type rdfs:Datatype .
                     owl:FunctionalProperty ;
            rdfs:domain :Location ;
            rdfs:range xsd:decimal ;
-           rdfs:comment "The longitude of a Location." ;
+           rdfs:comment "The longitude of a Location."@en ;
            rdfs:label "longitude"@en .
 
 
@@ -1592,7 +1818,7 @@ xsd:date rdf:type rdfs:Datatype .
 :mandatory_qualifications rdf:type owl:DatatypeProperty ;
                           rdfs:domain :JobAnnouncement ;
                           rdfs:range xsd:string ;
-                          rdfs:comment "The skills, knowledge, experience that are required for an applicant to be considered." ;
+                          rdfs:comment "The skills, knowledge, experience that are required for an applicant to be considered."@en ;
                           rdfs:label "mandatory qualifications"@en .
 
 
@@ -1601,7 +1827,7 @@ xsd:date rdf:type rdfs:Datatype .
                                owl:FunctionalProperty ;
                       rdfs:domain :FundingOpportunity ;
                       rdfs:range xsd:decimal ;
-                      rdfs:comment "The highest amount of funding that can be requested or granted for the opportunity." ;
+                      rdfs:comment "The highest amount of funding that can be requested or granted for the opportunity."@en ;
                       rdfs:label "maximum contribution"@en .
 
 
@@ -1610,23 +1836,17 @@ xsd:date rdf:type rdfs:Datatype .
                                 owl:FunctionalProperty ;
                        rdfs:domain :Dataset ;
                        rdfs:range xsd:string ;
-                       rdfs:comment "The technique, technology, or methodology used in a dataset, which can correspond to the variable(s) described in variableMeasured." ;
+                       rdfs:comment "The technique, technology, or methodology used in a dataset, which can correspond to the variable(s) described in variableMeasured."@en ;
                        rdfs:label "measurement technique"@en .
 
 
-###  http://aiod.eu/data/memory
-:memory rdf:type owl:DatatypeProperty ,
-                 owl:FunctionalProperty ;
-        rdfs:range xsd:integer .
-
-
-###  http://aiod.eu/data/memory_type
-:memory_type rdf:type owl:DatatypeProperty ,
-                      owl:FunctionalProperty ;
-             rdfs:domain :Memory ;
-             rdfs:range xsd:string ;
-             rdfs:comment "The type of memory."@en ;
-             rdfs:label "memory type"@en .
+###  http://aiod.eu/data/memory_size_gb
+:memory_size_gb rdf:type owl:DatatypeProperty ,
+                         owl:FunctionalProperty ;
+                rdfs:domain :Memory ;
+                rdfs:range xsd:integer ;
+                rdfs:comment "The capacity of the Memory component, in gigabytes."@en ;
+                rdfs:label "memory size (GB)"@en .
 
 
 ###  http://aiod.eu/data/mimetype
@@ -1634,7 +1854,7 @@ xsd:date rdf:type rdfs:Datatype .
                    owl:FunctionalProperty ;
           rdfs:domain :Multimedia ;
           rdfs:range xsd:string ;
-          rdfs:comment "The MIMEtype of the entity." ;
+          rdfs:comment "The MIMEtype of the entity."@en ;
           rdfs:label "mimetype"@en .
 
 
@@ -1643,16 +1863,16 @@ xsd:date rdf:type rdfs:Datatype .
                                owl:FunctionalProperty ;
                       rdfs:domain :FundingOpportunity ;
                       rdfs:range xsd:decimal ;
-                      rdfs:comment "The lowest amount of funding that can be requested or granted for the opportunity." ;
+                      rdfs:comment "The lowest amount of funding that can be requested or granted for the opportunity."@en ;
                       rdfs:label "minimum contribution"@en .
 
 
 ###  http://aiod.eu/data/model
-:model rdf:type owl:DatatypeProperty ,
-                owl:FunctionalProperty ;
-       rdfs:domain :Storage ;
-       rdfs:range xsd:string ;
-       rdfs:label "model"@en .
+:model rdf:type owl:DatatypeProperty ;
+       <http://purl.org/dc/terms/isReplacedBy> :hardware_model ;
+       rdfs:comment "Deprecated since v5.0; renamed to :hardware_model. Kept so that data using the v4.0 IRI remains interpretable."@en ;
+       rdfs:label "model (deprecated)"@en ;
+       owl:deprecated "true"^^xsd:boolean .
 
 
 ###  http://aiod.eu/data/model_name
@@ -1664,7 +1884,7 @@ xsd:date rdf:type rdfs:Datatype .
                                       )
                         ] ;
             rdfs:range xsd:string ;
-            rdfs:comment "Model name of the CPU or Accelerator." ;
+            rdfs:comment "Model name of the CPU or Accelerator."@en ;
             rdfs:label "model name"@en .
 
 
@@ -1672,24 +1892,17 @@ xsd:date rdf:type rdfs:Datatype .
 :modified rdf:type owl:DatatypeProperty ;
           rdfs:domain :AIoDEntry ;
           rdfs:range xsd:dateTime ;
-          rdfs:comment "The date of entry's metadata latest modification." ;
+          rdfs:comment "The date of entry's metadata latest modification."@en ;
           rdfs:label "modified"@en .
 
 
 ###  http://aiod.eu/data/name
 :name rdf:type owl:DatatypeProperty ;
+      rdfs:subPropertyOf <http://purl.org/dc/terms/title> ;
       rdfs:domain :AIResource ;
       rdfs:range xsd:string ;
-      rdfs:comment "A name given to the resource." ;
+      rdfs:comment "A name given to the resource."@en ;
       rdfs:label "name"@en .
-
-
-###  http://aiod.eu/data/news_status
-:news_status rdf:type owl:DatatypeProperty ;
-             rdfs:domain :NewsItem ;
-             rdfs:range xsd:string ;
-             rdfs:comment "The publication status of the news item."@en ;
-             rdfs:label "news status"@en .
 
 
 ###  http://aiod.eu/data/num_cpu_cores
@@ -1713,7 +1926,7 @@ xsd:date rdf:type rdfs:Datatype .
 :offered_via rdf:type owl:DatatypeProperty ;
              rdfs:domain :EducationalResource ;
              rdfs:range xsd:anyURI ;
-             rdfs:comment "The URL through which the educational asset is accessed." ;
+             rdfs:comment "The URL through which the educational asset is accessed."@en ;
              rdfs:label "offered via"@en .
 
 
@@ -1729,15 +1942,28 @@ xsd:date rdf:type rdfs:Datatype .
                        owl:FunctionalProperty ;
               rdfs:domain :FundingOpportunity ;
               rdfs:range xsd:dateTime ;
-              rdfs:comment "The start date of the application for the Funding Opportunity." ;
+              rdfs:comment "The start date of the application for the Funding Opportunity."@en ;
               rdfs:label "opening date"@en .
+
+
+###  http://aiod.eu/data/operating_system
+:operating_system rdf:type owl:DatatypeProperty ,
+                           owl:FunctionalProperty ;
+                  rdfs:domain [ rdf:type owl:Class ;
+                                owl:unionOf ( :ComputationalAsset
+                                              :ComputationalRequirement
+                                            )
+                              ] ;
+                  rdfs:range xsd:string ;
+                  rdfs:comment "Operating system of the Computational Asset or required by the Computational Requirement."@en ;
+                  rdfs:label "operating system"@en .
 
 
 ###  http://aiod.eu/data/optional_qualifications
 :optional_qualifications rdf:type owl:DatatypeProperty ;
                          rdfs:domain :JobAnnouncement ;
                          rdfs:range xsd:string ;
-                         rdfs:comment "The skills, knowledge, experience that are desirable for an applicant to be considered." ;
+                         rdfs:comment "The skills, knowledge, experience that are desirable for an applicant to be considered."@en ;
                          rdfs:label "optional qualifications"@en .
 
 
@@ -1767,7 +1993,7 @@ xsd:date rdf:type rdfs:Datatype .
                       owl:FunctionalProperty ;
              rdfs:domain :Location ;
              rdfs:range xsd:string ;
-             rdfs:comment "The postal code of a Location." ;
+             rdfs:comment "The postal code of a Location."@en ;
              rdfs:label "postal code"@en .
 
 
@@ -1775,7 +2001,7 @@ xsd:date rdf:type rdfs:Datatype .
 :prerequisites rdf:type owl:DatatypeProperty ;
                rdfs:domain :Service ;
                rdfs:range xsd:string ;
-               rdfs:comment "A requirement or specification that must be fulfilled." ;
+               rdfs:comment "A requirement or specification that must be fulfilled."@en ;
                rdfs:label "prerequisites"@en .
 
 
@@ -1784,7 +2010,7 @@ xsd:date rdf:type rdfs:Datatype .
                   owl:FunctionalProperty ;
          rdfs:domain :AIAsset ;
          rdfs:range xsd:string ;
-         rdfs:comment "A description of the pricing strategy of the AIAsset." ;
+         rdfs:comment "A description of the pricing strategy of the AIAsset."@en ;
          rdfs:label "pricing"@en .
 
 
@@ -1792,7 +2018,7 @@ xsd:date rdf:type rdfs:Datatype .
 :pricing_scheme rdf:type owl:DatatypeProperty ;
                 rdfs:domain :ComputationalAsset ;
                 rdfs:range xsd:string ;
-                rdfs:comment "The pricing scheme that determines the cost of the Computational Asset." ;
+                rdfs:comment "The pricing scheme that determines the cost of the Computational Asset."@en ;
                 rdfs:label "pricing scheme"@en .
 
 
@@ -1801,7 +2027,7 @@ xsd:date rdf:type rdfs:Datatype .
                           owl:FunctionalProperty ;
                  rdfs:domain :WorkflowExecutionStep ;
                  rdfs:range xsd:anyURI ;
-                 rdfs:comment "The URL with the data that are generated during execution." ;
+                 rdfs:comment "The URL with the data that are generated during execution."@en ;
                  rdfs:label "produces output"@en .
 
 
@@ -1810,7 +2036,7 @@ xsd:date rdf:type rdfs:Datatype .
                         owl:FunctionalProperty ;
                rdfs:domain :EducationalResource ;
                rdfs:range xsd:string ;
-               rdfs:comment "Identification of certification, accreditation or badge obtained with course or learning resource." ;
+               rdfs:comment "Identification of certification, accreditation or badge obtained with course or learning resource."@en ;
                rdfs:label "qualification"@en .
 
 
@@ -1840,7 +2066,7 @@ xsd:date rdf:type rdfs:Datatype .
                             owl:FunctionalProperty ;
                    rdfs:domain :Event ;
                    rdfs:range xsd:anyURI ;
-                   rdfs:comment "The location where the registration is." ;
+                   rdfs:comment "The web address where registration for the Event takes place."@en ;
                    rdfs:label "registration link"@en .
 
 
@@ -1848,7 +2074,7 @@ xsd:date rdf:type rdfs:Datatype .
 :relevant_link rdf:type owl:DatatypeProperty ;
                rdfs:domain :AIoDConcept ;
                rdfs:range xsd:anyURI ;
-               rdfs:comment "A web address where is a relevant resource related to the Entity." ;
+               rdfs:comment "The web address of a resource relevant to the entity."@en ;
                rdfs:label "relevant link"@en .
 
 
@@ -1857,7 +2083,7 @@ xsd:date rdf:type rdfs:Datatype .
                                       owl:FunctionalProperty ;
                              rdfs:domain :Experiment ;
                              rdfs:range xsd:string ;
-                             rdfs:comment "A descriptive explanation of the experiment's capability to produce equivalent results under similar conditions." ;
+                             rdfs:comment "A descriptive explanation of the experiment's capability to produce equivalent results under similar conditions."@en ;
                              rdfs:label "reproducibility explanation"@en .
 
 
@@ -1870,44 +2096,15 @@ xsd:date rdf:type rdfs:Datatype .
                                     )
                       ] ;
           rdfs:range xsd:string ;
-          rdfs:comment "Schedule description for an Educational Resource or Event." ;
+          rdfs:comment "Schedule description for an Educational Resource or Event."@en ;
           rdfs:label "schedule"@en .
-
-
-###  http://aiod.eu/data/service_category
-:service_category rdf:type owl:DatatypeProperty ,
-                           owl:FunctionalProperty ;
-                  rdfs:domain :Service ;
-                  rdfs:range xsd:string ;
-                  rdfs:comment "The category in which the Service belongs to." ;
-                  rdfs:label "service category"@en .
-
-
-###  http://aiod.eu/data/service_status
-:service_status rdf:type owl:DatatypeProperty ,
-                         owl:FunctionalProperty ;
-                rdfs:domain :Service ;
-                rdfs:range xsd:string ;
-                rdfs:comment "The current state of the service." ;
-                rdfs:label "service status"@en .
-
-
-###  http://aiod.eu/data/service_type
-:service_type rdf:type owl:DatatypeProperty ,
-                       owl:FunctionalProperty ;
-              rdfs:domain :Service ;
-              rdfs:range xsd:string ;
-              rdfs:comment "The type of the Service." ;
-              rdfs:label "service type"@en .
 
 
 ###  http://aiod.eu/data/source
 :source rdf:type owl:DatatypeProperty ,
                  owl:FunctionalProperty ;
         rdfs:domain :NewsItem ;
-        rdfs:range xsd:anyURI ;
-        rdfs:comment "The location where the news item was originally published." ;
-        rdfs:label "source"@en .
+        rdfs:range xsd:anyURI .
 
 
 ###  http://aiod.eu/data/start_date
@@ -1919,7 +2116,7 @@ xsd:date rdf:type rdfs:Datatype .
                                       )
                         ] ;
             rdfs:range xsd:dateTime ;
-            rdfs:comment "The starting date of an Educational Resource or Event." ;
+            rdfs:comment "The starting date of an Educational Resource or Event."@en ;
             rdfs:label "start date"@en .
 
 
@@ -1928,7 +2125,7 @@ xsd:date rdf:type rdfs:Datatype .
                      owl:FunctionalProperty ;
             rdfs:domain :WorkflowExecution ;
             rdfs:range xsd:dateTime ;
-            rdfs:comment "The start date of execution." ;
+            rdfs:comment "The start date of execution."@en ;
             rdfs:label "start time"@en .
 
 
@@ -1937,14 +2134,6 @@ xsd:date rdf:type rdfs:Datatype .
         rdfs:domain :AIoDEntry ;
         rdfs:range xsd:string ;
         rdfs:label "status"@en .
-
-
-###  http://aiod.eu/data/storage_type
-:storage_type rdf:type owl:DatatypeProperty ,
-                       owl:FunctionalProperty ;
-              rdfs:domain :Storage ;
-              rdfs:range xsd:string ;
-              rdfs:label "storage type"@en .
 
 
 ###  http://aiod.eu/data/street
@@ -1960,7 +2149,7 @@ xsd:date rdf:type rdfs:Datatype .
                               owl:FunctionalProperty ;
                      rdfs:domain :FundingOpportunity ;
                      rdfs:range xsd:anyURI ;
-                     rdfs:comment "The location where sites the platform for the submission." ;
+                     rdfs:comment "The web address of the platform where applications are submitted."@en ;
                      rdfs:label "submission platform"@en .
 
 
@@ -1983,7 +2172,7 @@ xsd:date rdf:type rdfs:Datatype .
                                      owl:FunctionalProperty ;
                             rdfs:domain :Distribution ;
                             rdfs:range xsd:integer ;
-                            rdfs:comment "The technology readiness level (TRL) of the distribution." ;
+                            rdfs:comment "The technology readiness level (TRL) of the distribution."@en ;
                             rdfs:label "technology readiness level"@en .
 
 
@@ -1991,7 +2180,7 @@ xsd:date rdf:type rdfs:Datatype .
 :telephone rdf:type owl:DatatypeProperty ;
            rdfs:domain :ContactDetails ;
            rdfs:range xsd:string ;
-           rdfs:comment "The phone number associated with the ContactDetails." ;
+           rdfs:comment "The phone number associated with the ContactDetails."@en ;
            rdfs:label "telephone"@en .
 
 
@@ -2009,7 +2198,7 @@ xsd:date rdf:type rdfs:Datatype .
                 owl:FunctionalProperty ;
        rdfs:domain :ECProject ;
        rdfs:range xsd:string ;
-       rdfs:comment "The thematic area that the project focuses on." ;
+       rdfs:comment "The thematic area that the project focuses on."@en ;
        rdfs:label "topic"@en .
 
 
@@ -2017,31 +2206,23 @@ xsd:date rdf:type rdfs:Datatype .
 :total_cost_euros rdf:type owl:DatatypeProperty ;
                   rdfs:domain :Project ;
                   rdfs:range xsd:decimal ;
-                  rdfs:comment "Total budget of the project in euros." ;
+                  rdfs:comment "Total budget of the project in euros."@en ;
                   rdfs:label "total cost euros"@en .
-
-
-###  http://aiod.eu/data/training_status
-:training_status rdf:type owl:DatatypeProperty ,
-                          owl:FunctionalProperty ;
-                 rdfs:domain :MLModel ;
-                 rdfs:range xsd:string ;
-                 rdfs:comment "The training process's progress." ;
-                 rdfs:label "training status"@en .
 
 
 ###  http://aiod.eu/data/type
 :type rdf:type owl:DatatypeProperty ;
-      rdfs:domain :WorkflowStep ;
-      rdfs:range xsd:string ;
-      rdfs:label "type"@en .
+      <http://purl.org/dc/terms/isReplacedBy> :workflow_step_type ;
+      rdfs:comment "Deprecated since v5.0; renamed to :workflow_step_type. Kept so that data using the v4.0 IRI remains interpretable."@en ;
+      rdfs:label "type (deprecated)"@en ;
+      owl:deprecated "true"^^xsd:boolean .
 
 
 ###  http://aiod.eu/data/unit
 :unit rdf:type owl:DatatypeProperty ;
       rdfs:domain :Size ;
       rdfs:range xsd:string ;
-      rdfs:comment "The unit of measurement corresponding to the Size value." ;
+      rdfs:comment "The unit of measurement corresponding to the Size value."@en ;
       rdfs:label "unit"@en .
 
 
@@ -2049,7 +2230,7 @@ xsd:date rdf:type rdfs:Datatype .
 :use_case_example rdf:type owl:DatatypeProperty ;
                   rdfs:domain :Service ;
                   rdfs:range xsd:string ;
-                  rdfs:comment "A descriptive example showcasing the use of the Service." ;
+                  rdfs:comment "A descriptive example showcasing the use of the Service."@en ;
                   rdfs:label "use case example"@en .
 
 
@@ -2065,7 +2246,7 @@ xsd:date rdf:type rdfs:Datatype .
 :uses_configuration rdf:type owl:DatatypeProperty ;
                     rdfs:domain :WorkflowStep ;
                     rdfs:range xsd:string ;
-                    rdfs:comment "The URL pointing to the configuration document for the step settings." ;
+                    rdfs:comment "The URL pointing to the configuration document for the step settings."@en ;
                     rdfs:label "uses configuration"@en .
 
 
@@ -2073,7 +2254,7 @@ xsd:date rdf:type rdfs:Datatype .
 :uses_input rdf:type owl:DatatypeProperty ;
             rdfs:domain :WorkflowExecutionStep ;
             rdfs:range xsd:anyURI ;
-            rdfs:comment "The URL need for executing a specific step." ;
+            rdfs:comment "The URL of the input needed to execute a specific step."@en ;
             rdfs:label "uses input"@en .
 
 
@@ -2081,7 +2262,7 @@ xsd:date rdf:type rdfs:Datatype .
 :value rdf:type owl:DatatypeProperty ;
        rdfs:domain :Size ;
        rdfs:range xsd:decimal ;
-       rdfs:comment "The numerical value representig the Size." ;
+       rdfs:comment "The numerical value representing the Size."@en ;
        rdfs:label "value"@en .
 
 
@@ -2089,7 +2270,7 @@ xsd:date rdf:type rdfs:Datatype .
 :variable_measured rdf:type owl:DatatypeProperty ;
                    rdfs:domain :Dataset ;
                    rdfs:range xsd:string ;
-                   rdfs:comment "The variable that this dataset measures. For example, “temperature” or “pressure”." ;
+                   rdfs:comment "The variable that this dataset measures. For example, “temperature” or “pressure”."@en ;
                    rdfs:label "variable measured"@en .
 
 
@@ -2103,7 +2284,7 @@ xsd:date rdf:type rdfs:Datatype .
                                   )
                     ] ;
         rdfs:range xsd:string ;
-        rdfs:comment "Vendor name of the CPU, Accelerator, or Storage." ;
+        rdfs:comment "Vendor name of the CPU, Accelerator, or Storage."@en ;
         rdfs:label "vendor"@en .
 
 
@@ -2120,14 +2301,8 @@ xsd:date rdf:type rdfs:Datatype .
                    owl:FunctionalProperty ;
           rdfs:domain :Image ;
           rdfs:range xsd:integer ;
-          rdfs:comment "The width of an Image in pixels." ;
+          rdfs:comment "The width of an Image in pixels."@en ;
           rdfs:label "width px"@en .
-
-
-###  http://aiod.eu/data/with_network_role
-:with_network_role rdf:type owl:DatatypeProperty ;
-                   rdfs:domain :NetworkMembership ;
-                   rdfs:range xsd:string .
 
 
 ###  http://aiod.eu/data/workflow_configuration
@@ -2135,7 +2310,7 @@ xsd:date rdf:type rdfs:Datatype .
                                  owl:FunctionalProperty ;
                         rdfs:domain :Workflow ;
                         rdfs:range xsd:anyURI ;
-                        rdfs:comment "The URL pointing to the configuration document with the settings used." ;
+                        rdfs:comment "The URL pointing to the configuration document with the settings used."@en ;
                         rdfs:label "workflow configuration"@en .
 
 
@@ -2144,23 +2319,15 @@ xsd:date rdf:type rdfs:Datatype .
                                           owl:FunctionalProperty ;
                                  rdfs:domain :Workflow ;
                                  rdfs:range xsd:string ;
-                                 rdfs:comment "A description of the guidelines used for setting up the parameters of the workflow." ;
+                                 rdfs:comment "A description of the guidelines used for setting up the parameters of the workflow."@en ;
                                  rdfs:label "workflow configuration standard"@en .
-
-
-###  http://aiod.eu/data/workflow_execution_status
-:workflow_execution_status rdf:type owl:DatatypeProperty ;
-                           rdfs:domain :WorkflowExecution ;
-                           rdfs:range xsd:string ;
-                           rdfs:comment "The current execution status of the workflow."@en ;
-                           rdfs:label "workflow execution status"@en .
 
 
 ###  http://aiod.eu/data/workflow_specification
 :workflow_specification rdf:type owl:DatatypeProperty ;
                         rdfs:domain :Workflow ;
                         rdfs:range xsd:anyURI ;
-                        rdfs:comment "The URL where the definitive specification document can be accessed." ;
+                        rdfs:comment "The URL where the definitive specification document can be accessed."@en ;
                         rdfs:label "workflow specification"@en .
 
 
@@ -2169,15 +2336,8 @@ xsd:date rdf:type rdfs:Datatype .
                                           owl:FunctionalProperty ;
                                  rdfs:domain :Workflow ;
                                  rdfs:range xsd:string ;
-                                 rdfs:comment "A description of the guidelines used to define the procces tasks." ;
+                                 rdfs:comment "A description of the guidelines used to define the process tasks."@en ;
                                  rdfs:label "workflow specification standard"@en .
-
-
-###  http://aiod.eu/data/workflow_step_type
-:workflow_step_type rdf:type owl:DatatypeProperty ;
-                    rdfs:domain :WorkflowStep ;
-                    rdfs:range xsd:string ;
-                    rdfs:label "workflow step type"@en .
 
 
 ###  http://aiod.eu/data/write_bandwidth
@@ -2200,13 +2360,15 @@ xsd:date rdf:type rdfs:Datatype .
 ###  http://aiod.eu/data/AIAsset
 :AIAsset rdf:type owl:Class ;
          rdfs:subClassOf :AIResource ;
-         rdfs:comment "An accessible and usable asset pertaining to AI research and applications." ;
+         rdfs:comment "An accessible and usable asset pertaining to AI research and applications."@en ;
          rdfs:label "AI Asset"@en .
 
 
 ###  http://aiod.eu/data/AIParadigm
 :AIParadigm rdf:type owl:Class ;
-            rdfs:subClassOf :AIoDConcept ;
+            rdfs:subClassOf :AIoDConcept ,
+                            <http://www.w3.org/2004/02/skos/core#Concept> ;
+            rdfs:comment "Bridge class: instances are skos:Concept individuals belonging to the homonymous concept scheme in the AIoD taxonomies."@en ;
             rdfs:label "AI Paradigm"@en .
 
 
@@ -2229,13 +2391,21 @@ xsd:date rdf:type rdfs:Datatype .
                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                               owl:onDataRange xsd:string
                             ] ;
-            rdfs:comment "A source of information, guidance or research and development assets for AI." ;
+            rdfs:comment "A source of information, guidance or research and development assets for AI."@en ;
             rdfs:label "AI Resource"@en .
+
+
+###  http://aiod.eu/data/AIServiceCategory
+:AIServiceCategory rdf:type owl:Class ;
+                   rdfs:subClassOf :AIoDConcept ,
+                                   <http://www.w3.org/2004/02/skos/core#Concept> ;
+                   rdfs:comment "A category of AI products or services offered by a provider. Bridge class: instances are skos:Concept individuals of the AIServiceCategory concept scheme in the AIoD Master Taxonomy (http://aiod.eu/data/schemas/AIServiceCategory)."@en ;
+                   rdfs:label "AI Service Category"@en .
 
 
 ###  http://aiod.eu/data/AIoDConcept
 :AIoDConcept rdf:type owl:Class ;
-             rdfs:comment "The top level entity of the model." ;
+             rdfs:comment "The top level entity of the model."@en ;
              rdfs:label "AIoD Concept"@en .
 
 
@@ -2252,14 +2422,14 @@ xsd:date rdf:type rdfs:Datatype .
                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                              owl:onDataRange xsd:string
                            ] ;
-           rdfs:comment "The entity defines metadata properties pertaining to AIoD platform-specific characteristics of a resource." ;
+           rdfs:comment "The entity defines metadata properties pertaining to AIoD platform-specific characteristics of a resource."@en ;
            rdfs:label "AIoD Entry"@en .
 
 
 ###  http://aiod.eu/data/Accelerator
 :Accelerator rdf:type owl:Class ;
              rdfs:subClassOf :ComputeComponent ;
-             rdfs:comment "The part of a computing system responsible for accelerating specific computational tasks." ;
+             rdfs:comment "The part of a computing system responsible for accelerating specific computational tasks."@en ;
              rdfs:label "Accelerator"@en .
 
 
@@ -2271,7 +2441,9 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://aiod.eu/data/Actuation
 :Actuation rdf:type owl:Class ;
-           rdfs:subClassOf :AIoDConcept ;
+           rdfs:subClassOf :AIoDConcept ,
+                           <http://www.w3.org/2004/02/skos/core#Concept> ;
+           rdfs:comment "Bridge class: instances are skos:Concept individuals belonging to the homonymous concept scheme in the AIoD taxonomies."@en ;
            rdfs:label "Actuation"@en .
 
 
@@ -2280,81 +2452,87 @@ xsd:date rdf:type rdfs:Datatype .
        owl:equivalentClass <http://purl.org/dc/terms/Agent> ,
                            <http://xmlns.com/foaf/0.1/Agent> ;
        rdfs:subClassOf :EcosystemResource ;
-       rdfs:comment "The direct performer or driver of the action (animate or inanimate)." .
+       rdfs:comment "The direct performer or driver of the action (animate or inanimate)."@en ;
+       rdfs:label "Agent"@en .
 
 
 ###  http://aiod.eu/data/Announcement
 :Announcement rdf:type owl:Class ;
               rdfs:subClassOf :NewsItem ;
-              rdfs:comment "An article containing official information or updates." ;
+              rdfs:comment "An article containing official information or updates."@en ;
               rdfs:label "Announcement"@en .
 
 
 ###  http://aiod.eu/data/Approach
 :Approach rdf:type owl:Class ;
-          rdfs:subClassOf :AIoDConcept ;
-          rdfs:comment "The specific point of view employed to implement a solution." ;
+          rdfs:subClassOf :AIoDConcept ,
+                          <http://www.w3.org/2004/02/skos/core#Concept> ;
+          rdfs:comment "The specific point of view employed to implement a solution. Bridge class: instances are skos:Concept individuals belonging to the homonymous concept scheme in the AIoD taxonomies."@en ;
           rdfs:label "Approach"@en .
 
 
 ###  http://aiod.eu/data/Assessment
 :Assessment rdf:type owl:Class ;
             rdfs:subClassOf :AIoDConcept ;
-            rdfs:comment "A systematic process of analysis used to determine characteristics, performance, or compliance of an entity, system, or condition." ;
+            rdfs:comment "A systematic process of analysis used to determine characteristics, performance, or compliance of an entity, system, or condition."@en ;
             rdfs:label "Assessment"@en .
 
 
 ###  http://aiod.eu/data/Audio
 :Audio rdf:type owl:Class ;
        rdfs:subClassOf :Multimedia ;
-       rdfs:comment "A recorded sound." ;
+       rdfs:comment "A recorded sound."@en ;
        rdfs:label "Audio"@en .
 
 
 ###  http://aiod.eu/data/BusinessFunction
 :BusinessFunction rdf:type owl:Class ;
-                  rdfs:subClassOf :EcosystemResource ;
-                  rdfs:comment "The area of operations within a business." ;
+                  rdfs:subClassOf :EcosystemResource ,
+                                  <http://www.w3.org/2004/02/skos/core#Concept> ;
+                  rdfs:comment "The area of operations within a business. Bridge class: instances are skos:Concept individuals belonging to the homonymous concept scheme in the AIoD taxonomies."@en ;
                   rdfs:label "Business Function"@en .
 
 
 ###  http://aiod.eu/data/BusinessProblem
 :BusinessProblem rdf:type owl:Class ;
-                 rdfs:subClassOf :Problem ;
-                 rdfs:comment "The specific issue or challenge faced by a company." ;
+                 rdfs:subClassOf :Problem ,
+                                 <http://www.w3.org/2004/02/skos/core#Concept> ;
+                 rdfs:comment "The specific issue or challenge faced by a company. Bridge class: instances are skos:Concept individuals belonging to the homonymous concept scheme in the AIoD taxonomies."@en ;
                  rdfs:label "Business Problem"@en .
 
 
 ###  http://aiod.eu/data/BusinessSector
 :BusinessSector rdf:type owl:Class ;
-                rdfs:subClassOf :Expertise ;
-                rdfs:comment "The distinct subset of the economy." ;
+                rdfs:subClassOf :Expertise ,
+                                <http://www.w3.org/2004/02/skos/core#Concept> ;
+                rdfs:comment "The distinct subset of the economy. Bridge class: instances are skos:Concept individuals belonging to the homonymous concept scheme in the AIoD taxonomies."@en ;
                 rdfs:label "Business Sector"@en .
 
 
 ###  http://aiod.eu/data/CPU
 :CPU rdf:type owl:Class ;
      rdfs:subClassOf :ComputeComponent ;
-     rdfs:comment "The central processor of a computer system." ;
+     rdfs:comment "The central processor of a computer system."@en ;
      rdfs:label "CPU"@en .
 
 
 ###  http://aiod.eu/data/Camera
 :Camera rdf:type owl:Class ;
-        rdfs:subClassOf :Sensor .
+        rdfs:subClassOf :Sensor ;
+        rdfs:label "Camera"@en .
 
 
 ###  http://aiod.eu/data/CaseStudy
 :CaseStudy rdf:type owl:Class ;
            rdfs:subClassOf :Project ;
-           rdfs:comment "A contractually defined initiative aimed to achieve specific objectives." ;
+           rdfs:comment "A contractually defined initiative aimed to achieve specific objectives."@en ;
            rdfs:label "Case Study"@en .
 
 
 ###  http://aiod.eu/data/Challenge
 :Challenge rdf:type owl:Class ;
            rdfs:subClassOf :Project ;
-           rdfs:comment "A competitive initiative aimed to achieve specific objectives." ;
+           rdfs:comment "A competitive initiative aimed to achieve specific objectives."@en ;
            rdfs:label "Challenge"@en .
 
 
@@ -2371,7 +2549,7 @@ xsd:date rdf:type rdfs:Datatype .
                                   owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                   owl:onDataRange xsd:anyURI
                                 ] ;
-                rdfs:comment "A means to categorize entities under classification schemes." ;
+                rdfs:comment "A means to categorize entities under classification schemes."@en ;
                 rdfs:label "Classification"@en .
 
 
@@ -2383,29 +2561,31 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://aiod.eu/data/CompanyRevenue
 :CompanyRevenue rdf:type owl:Class ;
-                rdfs:subClassOf :AIoDConcept ;
-                rdfs:comment "The total income generated by a company from its operations."@en ;
+                rdfs:subClassOf :AIoDConcept ,
+                                <http://www.w3.org/2004/02/skos/core#Concept> ;
+                rdfs:comment "The band of total annual income generated by a company from its operations. Bridge class: instances are skos:Concept individuals of the Turnover concept scheme in the AIoD Master Taxonomy (http://aiod.eu/data/schemas/Turnover)."@en ;
                 rdfs:label "Company Revenue"@en .
 
 
 ###  http://aiod.eu/data/CompanySize
 :CompanySize rdf:type owl:Class ;
-             rdfs:subClassOf :AIoDConcept ;
-             rdfs:comment "The classification of a company based on the number of employees it has."@en ;
+             rdfs:subClassOf :AIoDConcept ,
+                             <http://www.w3.org/2004/02/skos/core#Concept> ;
+             rdfs:comment "The classification of a company based on the number of employees it has. Bridge class: instances are skos:Concept individuals of the NumberOfEmployees concept scheme in the AIoD Master Taxonomy (http://aiod.eu/data/schemas/NumberOfEmployees)."@en ;
              rdfs:label "Company Size"@en .
 
 
 ###  http://aiod.eu/data/ComputationalAsset
 :ComputationalAsset rdf:type owl:Class ;
                     rdfs:subClassOf :AIAsset ;
-                    rdfs:comment "Physical or virtual infrastuctures providing computational capabilities." ;
+                    rdfs:comment "Physical or virtual infrastructures providing computational capabilities."@en ;
                     rdfs:label "Computational Asset"@en .
 
 
 ###  http://aiod.eu/data/ComputationalRequirement
 :ComputationalRequirement rdf:type owl:Class ;
                           rdfs:subClassOf :AIoDConcept ;
-                          rdfs:comment "The computing resources required to perform a function." ;
+                          rdfs:comment "The computing resources required to perform a function."@en ;
                           rdfs:label "Computational Requirement"@en .
 
 
@@ -2425,7 +2605,7 @@ xsd:date rdf:type rdfs:Datatype .
 ###  http://aiod.eu/data/ContactDetails
 :ContactDetails rdf:type owl:Class ;
                 rdfs:subClassOf :AIoDConcept ;
-                rdfs:comment "Information related to communication methods." ;
+                rdfs:comment "Information related to communication methods."@en ;
                 rdfs:label "Contact Details"@en .
 
 
@@ -2435,10 +2615,18 @@ xsd:date rdf:type rdfs:Datatype .
            rdfs:label "Container"@en .
 
 
+###  http://aiod.eu/data/Country
+:Country rdf:type owl:Class ;
+         rdfs:subClassOf :AIoDConcept ,
+                         <http://www.w3.org/2004/02/skos/core#Concept> ;
+         rdfs:comment "A country, identified by its ISO 3166-1 codes. Bridge class: instances are skos:Concept individuals belonging to the Country concept scheme in the AIoD taxonomies."@en ;
+         rdfs:label "Country"@en .
+
+
 ###  http://aiod.eu/data/Course
 :Course rdf:type owl:Class ;
         rdfs:subClassOf :EducationalResource ;
-        rdfs:comment "A systematic training programme." ;
+        rdfs:comment "A systematic training programme."@en ;
         rdfs:label "Course"@en .
 
 
@@ -2475,7 +2663,7 @@ xsd:date rdf:type rdfs:Datatype .
                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                            owl:onClass :Location
                          ] ;
-         rdfs:comment "A collection of data, published or curated by a specific agency." ;
+         rdfs:comment "A collection of data, published or curated by a specific agency."@en ;
          rdfs:label "Dataset"@en .
 
 
@@ -2492,8 +2680,21 @@ xsd:date rdf:type rdfs:Datatype .
         rdfs:label "Device"@en .
 
 
+###  http://aiod.eu/data/DigitalInnovationHub
+:DigitalInnovationHub rdf:type owl:Class ;
+                      rdfs:subClassOf :Project ,
+                                      [ rdf:type owl:Restriction ;
+                                        owl:onProperty :hub_designation ;
+                                        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                        owl:onClass :HubDesignation
+                                      ] ;
+                      rdfs:comment "A (European) Digital Innovation Hub ingested as a project-type initiative. An organisation participates in or coordinates a Digital Innovation Hub via :coordinator / :participant rather than being typed as one. EU-funded hubs may additionally be typed :ECProject."@en ;
+                      rdfs:label "Digital Innovation Hub"@en .
+
+
 ###  http://aiod.eu/data/Distribution
 :Distribution rdf:type owl:Class ;
+              owl:equivalentClass <http://www.w3.org/ns/dcat#Distribution> ;
               rdfs:subClassOf :AIoDConcept ,
                               [ rdf:type owl:Restriction ;
                                 owl:onProperty :has_computational_requirement ;
@@ -2505,7 +2706,7 @@ xsd:date rdf:type rdfs:Datatype .
                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                 owl:onDataRange xsd:anyURI
                               ] ;
-              rdfs:comment "A specific form of packaging and means of distributing an AI Asset." ;
+              rdfs:comment "A specific form of packaging and means of distributing an AI Asset."@en ;
               rdfs:label "Distribution"@en .
 
 
@@ -2524,26 +2725,38 @@ xsd:date rdf:type rdfs:Datatype .
                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                              owl:onDataRange xsd:decimal
                            ] ;
-           rdfs:comment "A project directly funded or co-funded by the European Commission." ;
+           rdfs:comment "A project directly funded or co-funded by the European Commission."@en ;
            rdfs:label "EC Project"@en .
+
+
+###  http://aiod.eu/data/EDIHServicePillar
+:EDIHServicePillar rdf:type owl:Class ;
+                   rdfs:subClassOf :AIoDConcept ,
+                                   <http://www.w3.org/2004/02/skos/core#Concept> ;
+                   rdfs:comment "A service pillar of European Digital Innovation Hubs, or the Digital Maturity Assessment. Bridge class: instances are skos:Concept individuals of the EDIHServicePillar concept scheme in the AIoD Master Taxonomy (http://aiod.eu/data/schemas/EDIHServicePillar)."@en ;
+                   rdfs:label "EDIH Service Pillar"@en .
 
 
 ###  http://aiod.eu/data/EcosystemResource
 :EcosystemResource rdf:type owl:Class ;
                    rdfs:subClassOf :AIResource ;
-                   rdfs:comment "Indirect contributions to the research and development of AI assets." ;
+                   rdfs:comment "Indirect contributions to the research and development of AI assets."@en ;
                    rdfs:label "Ecosystem Resource"@en .
 
 
 ###  http://aiod.eu/data/EducationalCompetency
 :EducationalCompetency rdf:type owl:Class ;
-                       rdfs:subClassOf :AIoDConcept ;
+                       rdfs:subClassOf :AIoDConcept ,
+                                       <http://www.w3.org/2004/02/skos/core#Concept> ;
+                       rdfs:comment "Bridge class: instances are skos:Concept individuals belonging to the homonymous concept scheme in the AIoD taxonomies."@en ;
                        rdfs:label "Educational Competency Level"@en .
 
 
 ###  http://aiod.eu/data/EducationalLevel
 :EducationalLevel rdf:type owl:Class ;
-                  rdfs:subClassOf :AIoDConcept ;
+                  rdfs:subClassOf :AIoDConcept ,
+                                  <http://www.w3.org/2004/02/skos/core#Concept> ;
+                  rdfs:comment "Bridge class: instances are skos:Concept individuals belonging to the homonymous concept scheme in the AIoD taxonomies."@en ;
                   rdfs:label "Educational Level"@en .
 
 
@@ -2555,7 +2768,7 @@ xsd:date rdf:type rdfs:Datatype .
                                        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                        owl:onClass :Organisation
                                      ] ;
-                     rdfs:comment "A resource designed for educational purposes." ;
+                     rdfs:comment "A resource designed for educational purposes."@en ;
                      rdfs:label "Educational Resource"@en .
 
 
@@ -2572,62 +2785,74 @@ xsd:date rdf:type rdfs:Datatype .
                          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                          owl:onClass :Agent
                        ] ;
-       rdfs:comment "An event happening at a certain time and location, with a specific scope." ;
+       rdfs:comment "An event happening at a certain time and location, with a specific scope."@en ;
        rdfs:label "Event"@en .
 
 
 ###  http://aiod.eu/data/EventMode
 :EventMode rdf:type owl:Class ;
-           rdfs:subClassOf :AIoDConcept ;
+           rdfs:subClassOf :AIoDConcept ,
+                           <http://www.w3.org/2004/02/skos/core#Concept> ;
+           rdfs:comment "Bridge class: instances are skos:Concept individuals belonging to the homonymous concept scheme in the AIoD taxonomies."@en ;
            rdfs:label "Event Mode"@en .
 
 
 ###  http://aiod.eu/data/EventStatus
 :EventStatus rdf:type owl:Class ;
-             rdfs:subClassOf :AIoDConcept ;
+             rdfs:subClassOf :AIoDConcept ,
+                             <http://www.w3.org/2004/02/skos/core#Concept> ;
+             rdfs:comment "Bridge class: instances are skos:Concept individuals belonging to the homonymous concept scheme in the AIoD taxonomies."@en ;
              rdfs:label "Event Status"@en .
 
 
 ###  http://aiod.eu/data/Experiment
 :Experiment rdf:type owl:Class ;
             rdfs:subClassOf :AIAsset ;
-            rdfs:comment "A procedure conducted to test theoretical knowledge." ;
+            rdfs:comment "A procedure conducted to test theoretical knowledge."@en ;
             rdfs:label "Experiment"@en .
 
 
 ###  http://aiod.eu/data/ExperimentExecution
 :ExperimentExecution rdf:type owl:Class ;
                      rdfs:subClassOf :AIAsset ;
-                     rdfs:comment "The actual conduct of a previously defined experiment." ;
+                     rdfs:comment "The actual conduct of a previously defined experiment."@en ;
                      rdfs:label "Experiment Execution"@en .
 
 
 ###  http://aiod.eu/data/ExpertGroup
 :ExpertGroup rdf:type owl:Class ;
              rdfs:subClassOf :Agent ;
-             rdfs:comment "A team of experts who have no legal foundation and are assembled for a specific purpose." ;
+             rdfs:comment "A team of experts who have no legal foundation and are assembled for a specific purpose."@en ;
              rdfs:label "Expert Group"@en .
 
 
 ###  http://aiod.eu/data/Expertise
 :Expertise rdf:type owl:Class ;
            rdfs:subClassOf :AIoDConcept ;
-           rdfs:comment "The area of specialization and practical experience." ;
+           rdfs:comment "The area of specialization and practical experience."@en ;
            rdfs:label "Expertise"@en .
 
 
 ###  http://aiod.eu/data/FundingOpportunity
 :FundingOpportunity rdf:type owl:Class ;
                     rdfs:subClassOf :NewsItem ;
-                    rdfs:comment "An article highlighting opportunities for financial support." ;
+                    rdfs:comment "An article highlighting opportunities for financial support."@en ;
                     rdfs:label "Funding Opportunity"@en .
+
+
+###  http://aiod.eu/data/HubDesignation
+:HubDesignation rdf:type owl:Class ;
+                rdfs:subClassOf :AIoDConcept ,
+                                <http://www.w3.org/2004/02/skos/core#Concept> ;
+                rdfs:comment "The programme designation of a digital innovation hub (EDIH, predecessor DIH, Seal of Excellence). Bridge class: instances are skos:Concept individuals of the HubDesignation concept scheme in the AIoD Master Taxonomy (http://aiod.eu/data/schemas/HubDesignation)."@en ;
+                rdfs:label "Hub Designation"@en .
 
 
 ###  http://aiod.eu/data/Image
 :Image rdf:type owl:Class ;
        owl:equivalentClass <http://xmlns.com/foaf/0.1/Image> ;
        rdfs:subClassOf :Multimedia ;
-       rdfs:comment "The depiction/visual representation of static elements." ;
+       rdfs:comment "The depiction/visual representation of static elements."@en ;
        rdfs:label "Image"@en .
 
 
@@ -2645,6 +2870,8 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://aiod.eu/data/InvolvementLevel
 :InvolvementLevel rdf:type owl:Class ;
+                  rdfs:subClassOf :AIoDConcept ;
+                  rdfs:comment "A reification of an ecosystem resource's level of involvement, competence or maturity in a specific area — an area of expertise (e.g. a business sector), a service, a technology/approach, or an EDIH service pillar — pairing the area (:involvement_area) with a level value (:involvement_level)."@en ;
                   rdfs:label "Involvement Level"@en .
 
 
@@ -2656,29 +2883,33 @@ xsd:date rdf:type rdfs:Datatype .
                                    owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                    owl:onClass :Organisation
                                  ] ;
-                 rdfs:comment "An article highlighting employment opportunities." ;
+                 rdfs:comment "An article highlighting employment opportunities."@en ;
                  rdfs:label "Job Announcement"@en ;
-                 <http://www.w3.org/2004/02/skos/core#relatedMatch> <http://data.europa.eu/esco/model#Occupation> ,
-                                                                    <http://www.w3.org/ns/org#Post> ,
-                                                                    <https://w3id.org/saro#JobPosting> .
+                 rdfs:seeAlso <http://data.europa.eu/esco/model#Occupation> ,
+                              <http://www.w3.org/ns/org#Post> ,
+                              <https://w3id.org/saro#JobPosting> .
 
 
 ###  http://aiod.eu/data/KnowledgeAsset
 :KnowledgeAsset rdf:type owl:Class ;
                 rdfs:subClassOf :AIAsset ;
-                rdfs:comment "An AI Asset used as an information item for other entities, such as assets and scientific areas." ;
+                rdfs:comment "An AI Asset used as an information item for other entities, such as assets and scientific areas."@en ;
                 rdfs:label "Knowledge Asset"@en .
 
 
 ###  http://aiod.eu/data/Language
 :Language rdf:type owl:Class ;
-          rdfs:subClassOf :AIoDConcept ;
+          rdfs:subClassOf :AIoDConcept ,
+                          <http://www.w3.org/2004/02/skos/core#Concept> ;
+          rdfs:comment "Bridge class: instances are skos:Concept individuals belonging to the homonymous concept scheme in the AIoD taxonomies."@en ;
           rdfs:label "Language"@en .
 
 
 ###  http://aiod.eu/data/LearningMode
 :LearningMode rdf:type owl:Class ;
-              rdfs:subClassOf :AIoDConcept ;
+              rdfs:subClassOf :AIoDConcept ,
+                              <http://www.w3.org/2004/02/skos/core#Concept> ;
+              rdfs:comment "Bridge class: instances are skos:Concept individuals belonging to the homonymous concept scheme in the AIoD taxonomies."@en ;
               rdfs:label "Learning Mode"@en .
 
 
@@ -2690,21 +2921,22 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://aiod.eu/data/Lidar
 :Lidar rdf:type owl:Class ;
-       rdfs:subClassOf :Sensor .
+       rdfs:subClassOf :Sensor ;
+       rdfs:label "Lidar"@en .
 
 
 ###  http://aiod.eu/data/Location
 :Location rdf:type owl:Class ;
           owl:equivalentClass <http://purl.org/dc/terms/Location> ;
           rdfs:subClassOf :AIoDConcept ;
-          rdfs:comment "A spatial region or named place." ;
+          rdfs:comment "A spatial region or named place. A :Location is the canonical attachment point for geographic information: use :country to associate a Country, and reach it from any geographic context (Organisation, Person, Event, Project, EducationalResource, Service, NewsItem, ...) via the :location property they inherit from :AIResource, or from :ContactDetails via :address."@en ;
           rdfs:label "Location"@en .
 
 
 ###  http://aiod.eu/data/MLModel
 :MLModel rdf:type owl:Class ;
          rdfs:subClassOf :Model ;
-         rdfs:comment "A model designed  for machine learning tasks." ;
+         rdfs:comment "A model designed for machine learning tasks."@en ;
          rdfs:label "ML Model"@en .
 
 
@@ -2731,7 +2963,7 @@ xsd:date rdf:type rdfs:Datatype .
 ###  http://aiod.eu/data/Multimedia
 :Multimedia rdf:type owl:Class ;
             rdfs:subClassOf :KnowledgeAsset ;
-            rdfs:comment "The combination of various media formats." ;
+            rdfs:comment "The combination of various media formats."@en ;
             rdfs:label "Multimedia"@en .
 
 
@@ -2743,8 +2975,9 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://aiod.eu/data/NewsCategory
 :NewsCategory rdf:type owl:Class ;
-              rdfs:subClassOf :AIoDConcept ;
-              rdfs:comment "A classification label indicating the topic of a news item."@en ;
+              rdfs:subClassOf :AIoDConcept ,
+                              <http://www.w3.org/2004/02/skos/core#Concept> ;
+              rdfs:comment "A classification label indicating the topic of a news item. Bridge class: instances are skos:Concept individuals belonging to the homonymous concept scheme in the AIoD taxonomies."@en ;
               rdfs:label "News Category"@en .
 
 
@@ -2752,16 +2985,16 @@ xsd:date rdf:type rdfs:Datatype .
 :NewsItem rdf:type owl:Class ;
           rdfs:subClassOf :EcosystemResource ,
                           [ rdf:type owl:Restriction ;
+                            owl:onProperty :news_status ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onClass <http://www.w3.org/2004/02/skos/core#Concept>
+                          ] ,
+                          [ rdf:type owl:Restriction ;
                             owl:onProperty :headline ;
                             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                             owl:onDataRange xsd:string
-                          ] ,
-                          [ rdf:type owl:Restriction ;
-                            owl:onProperty :news_status ;
-                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                            owl:onDataRange xsd:string
                           ] ;
-          rdfs:comment "An article (possible of mixed modality) that reports or summarizes news." ;
+          rdfs:comment "An article (possible of mixed modality) that reports or summarizes news."@en ;
           rdfs:label "News Item"@en .
 
 
@@ -2779,14 +3012,14 @@ xsd:date rdf:type rdfs:Datatype .
                                    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                    owl:onClass :Project
                                  ] ;
-                 rdfs:comment "A project funded in the context of an Open Call process of another project." ;
+                 rdfs:comment "A project funded in the context of an Open Call process of another project."@en ;
                  rdfs:label "Open Call Project"@en .
 
 
 ###  http://aiod.eu/data/Operation
 :Operation rdf:type owl:Class ;
            rdfs:subClassOf :AIAsset ;
-           rdfs:comment "A task or function performed within a system." ;
+           rdfs:comment "A task or function performed within a system."@en ;
            rdfs:label "Operation"@en .
 
 
@@ -2794,31 +3027,65 @@ xsd:date rdf:type rdfs:Datatype .
 :Organisation rdf:type owl:Class ;
               owl:equivalentClass <http://xmlns.com/foaf/0.1/Organisation> ;
               rdfs:subClassOf :Agent ;
-              rdfs:comment "An association of people with a specific purpose." ;
-              <http://www.w3.org/2004/02/skos/core#relatedMatch> <http://www.w3.org/ns/org#FormalOrganization> .
+              rdfs:comment "An association of people with a specific purpose."@en ;
+              rdfs:label "Organisation"@en ;
+              rdfs:seeAlso <http://www.w3.org/ns/org#FormalOrganization> .
 
 
 ###  http://aiod.eu/data/OrganisationActivityType
 :OrganisationActivityType rdf:type owl:Class ;
-                          rdfs:subClassOf :AIoDConcept ;
-                          rdfs:label "Organisation Activity Type"@en .
+                          rdfs:subClassOf :AIoDConcept ,
+                                          <http://www.w3.org/2004/02/skos/core#Concept> ;
+                          <http://purl.org/dc/terms/isReplacedBy> :OrganisationRole ;
+                          rdfs:comment "Deprecated in v6.1: superseded by :OrganisationRole (Master Taxonomy v3.0)."@en ;
+                          rdfs:label "Organisation Activity Type"@en ;
+                          owl:deprecated "true"^^xsd:boolean .
+
+
+###  http://aiod.eu/data/OrganisationLifeStage
+:OrganisationLifeStage rdf:type owl:Class ;
+                       rdfs:subClassOf :AIoDConcept ,
+                                       <http://www.w3.org/2004/02/skos/core#Concept> ;
+                       rdfs:comment "The life stage of an organisation (start-up, scale-up, mature), orthogonal to its size. Bridge class: instances are skos:Concept individuals of the OrganisationLifeStage concept scheme in the AIoD Master Taxonomy (http://aiod.eu/data/schemas/OrganisationLifeStage)."@en ;
+                       rdfs:label "Organisation Life Stage"@en .
+
+
+###  http://aiod.eu/data/OrganisationRole
+:OrganisationRole rdf:type owl:Class ;
+                  rdfs:subClassOf :AIoDConcept ,
+                                  <http://www.w3.org/2004/02/skos/core#Concept> ;
+                  rdfs:comment "What an organisation does in the AI value chain (e.g. AI solution provider, investor, regulator, applied AI research). Bridge class: instances are skos:Concept individuals of the OrganisationRole concept scheme in the AIoD Master Taxonomy (http://aiod.eu/data/schemas/OrganisationRole)."@en ;
+                  rdfs:label "Organisation Role"@en .
+
+
+###  http://aiod.eu/data/OrganisationSize
+:OrganisationSize rdf:type owl:Class ;
+                  rdfs:subClassOf :AIoDConcept ,
+                                  <http://www.w3.org/2004/02/skos/core#Concept> ;
+                  rdfs:comment "The size class of an organisation according to the EU SME definition (Commission Recommendation 2003/361/EC), complemented by mid-cap and large. Bridge class: instances are skos:Concept individuals of the OrganisationSize concept scheme in the AIoD Master Taxonomy (http://aiod.eu/data/schemas/OrganisationSize)."@en ;
+                  rdfs:label "Organisation Size"@en .
 
 
 ###  http://aiod.eu/data/OrganisationType
 :OrganisationType rdf:type owl:Class ;
+                  rdfs:subClassOf :AIoDConcept ,
+                                  <http://www.w3.org/2004/02/skos/core#Concept> ;
+                  rdfs:comment "The legal nature of an organisation (e.g. private company, public body, research organisation, higher-education establishment), following the EU Funding & Tenders legal-entity categories; single-valued. Bridge class: instances are skos:Concept individuals of the OrganisationType concept scheme in the AIoD Master Taxonomy (http://aiod.eu/data/schemas/OrganisationType)."@en ;
                   rdfs:label "Organisation Type"@en .
 
 
 ###  http://aiod.eu/data/OrganisationalNetwork
 :OrganisationalNetwork rdf:type owl:Class ;
-                       rdfs:subClassOf :Agent .
+                       rdfs:subClassOf :Agent ;
+                       rdfs:label "Organisational Network"@en .
 
 
 ###  http://aiod.eu/data/Person
 :Person rdf:type owl:Class ;
         owl:equivalentClass <http://xmlns.com/foaf/0.1/Person> ;
         rdfs:subClassOf :Agent ;
-        rdfs:comment "A human being." .
+        rdfs:comment "A human being."@en ;
+        rdfs:label "Person"@en .
 
 
 ###  http://aiod.eu/data/PlatformAccount
@@ -2831,14 +3098,15 @@ xsd:date rdf:type rdfs:Datatype .
 ###  http://aiod.eu/data/Presentation
 :Presentation rdf:type owl:Class ;
               rdfs:subClassOf :KnowledgeAsset ;
-              rdfs:comment "A structured format for communicating information." ;
+              rdfs:comment "A structured format for communicating information."@en ;
               rdfs:label "Presentation"@en .
 
 
 ###  http://aiod.eu/data/Problem
 :Problem rdf:type owl:Class ;
-         rdfs:subClassOf :AIoDConcept ;
-         rdfs:comment "The specific issue or challenge." ;
+         rdfs:subClassOf :AIoDConcept ,
+                         <http://www.w3.org/2004/02/skos/core#Concept> ;
+         rdfs:comment "The specific issue or challenge. Bridge class: instances are skos:Concept individuals belonging to the :BusinessProblem or :ResearchProblem concept schemes in the AIoD taxonomies. Sits at the Problem node of the Sector → Function → Problem → Solution → Approach conceptualisation."@en ;
          rdfs:label "Problem"@en .
 
 
@@ -2856,7 +3124,7 @@ xsd:date rdf:type rdfs:Datatype .
                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                            owl:onDataRange xsd:decimal
                          ] ;
-         rdfs:comment "A contractually defined initiative aimed to achieve specific objectives." ;
+         rdfs:comment "A contractually defined initiative aimed to achieve specific objectives."@en ;
          rdfs:label "Project"@en .
 
 
@@ -2870,8 +3138,16 @@ xsd:date rdf:type rdfs:Datatype .
 :Publication rdf:type owl:Class ;
              owl:equivalentClass <http://purl.org/dc/terms/BibliographicResource> ;
              rdfs:subClassOf :DocumentaryResource ;
-             rdfs:comment "A scientific publication." ;
+             rdfs:comment "A scientific publication."@en ;
              rdfs:label "Publication"@en .
+
+
+###  http://aiod.eu/data/PublicationType
+:PublicationType rdf:type owl:Class ;
+                 rdfs:subClassOf :AIoDConcept ,
+                                 <http://www.w3.org/2004/02/skos/core#Concept> ;
+                 rdfs:comment "The kind of publication (article, book chapter, etc.), aligned with FaBiO. Bridge class: instances are skos:Concept individuals of the PublicationType concept scheme in the AIoD Master Taxonomy (http://aiod.eu/data/schemas/PublicationType)."@en ;
+                 rdfs:label "Publication Type"@en .
 
 
 ###  http://aiod.eu/data/Purpose
@@ -2883,27 +3159,30 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://aiod.eu/data/Radar
 :Radar rdf:type owl:Class ;
-       rdfs:subClassOf :Sensor .
+       rdfs:subClassOf :Sensor ;
+       rdfs:label "Radar"@en .
 
 
 ###  http://aiod.eu/data/Requirement
 :Requirement rdf:type owl:Class ;
              rdfs:subClassOf :AIoDConcept ;
-             rdfs:comment "A necessary condition, constraint, or capability specified for achieving a particular goal or fulfilling a function." ;
+             rdfs:comment "A necessary condition, constraint, or capability specified for achieving a particular goal or fulfilling a function."@en ;
              rdfs:label "Requirement"@en .
 
 
 ###  http://aiod.eu/data/ResearchArea
 :ResearchArea rdf:type owl:Class ;
-              rdfs:subClassOf :Expertise ;
-              rdfs:comment "A specific domain within the broader field of AI." ;
+              rdfs:subClassOf :Expertise ,
+                              <http://www.w3.org/2004/02/skos/core#Concept> ;
+              rdfs:comment "A specific domain within the broader field of AI. Bridge class: instances are skos:Concept individuals belonging to the homonymous concept scheme in the AIoD taxonomies."@en ;
               rdfs:label "Research Area"@en .
 
 
 ###  http://aiod.eu/data/ResearchProblem
 :ResearchProblem rdf:type owl:Class ;
-                 rdfs:subClassOf :Problem ;
-                 rdfs:comment "The specific issue or challenge faced in the context of research." ;
+                 rdfs:subClassOf :Problem ,
+                                 <http://www.w3.org/2004/02/skos/core#Concept> ;
+                 rdfs:comment "The specific issue or challenge faced in the context of research. Bridge class: instances are skos:Concept individuals belonging to the :ResearchProblem concept scheme in the AIoD taxonomies."@en ;
                  rdfs:label "Research Problem"@en .
 
 
@@ -2915,14 +3194,14 @@ xsd:date rdf:type rdfs:Datatype .
                                   owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                   owl:onClass :AIResource
                                 ] ;
-                rdfs:comment "A coherent collection of resources intended to be shared as a set." ;
+                rdfs:comment "A coherent collection of resources intended to be shared as a set."@en ;
                 rdfs:label "Resource Bundle"@en .
 
 
 ###  http://aiod.eu/data/Risk
 :Risk rdf:type owl:Class ;
       rdfs:subClassOf :AIoDConcept ;
-      rdfs:comment "The possibility of harm or other adverse effects resulting from a given action, process, or condition." ;
+      rdfs:comment "The possibility of harm or other adverse effects resulting from a given action, process, or condition."@en ;
       rdfs:label "Risk"@en .
 
 
@@ -2935,7 +3214,7 @@ xsd:date rdf:type rdfs:Datatype .
 ###  http://aiod.eu/data/RoboticEquipment
 :RoboticEquipment rdf:type owl:Class ;
                   rdfs:subClassOf :AIAsset ;
-                  rdfs:label "Robotic equipment"@en .
+                  rdfs:label "Robotic Equipment"@en .
 
 
 ###  http://aiod.eu/data/RunnableDistribution
@@ -2958,8 +3237,9 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://aiod.eu/data/ScientificDomain
 :ScientificDomain rdf:type owl:Class ;
-                  rdfs:subClassOf :Expertise ;
-                  rdfs:comment "A field of study within the sciences."@en ;
+                  rdfs:subClassOf :Expertise ,
+                                  <http://www.w3.org/2004/02/skos/core#Concept> ;
+                  rdfs:comment "A field of study within the sciences. Bridge class: instances are skos:Concept individuals belonging to the homonymous concept scheme in the AIoD taxonomies."@en ;
                   rdfs:label "Scientific Domain"@en .
 
 
@@ -2977,8 +3257,16 @@ xsd:date rdf:type rdfs:Datatype .
                            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                            owl:onClass :Agent
                          ] ;
-         rdfs:comment "The provision of functionality to use an asset." ;
+         rdfs:comment "The provision of functionality to use an asset."@en ;
          rdfs:label "Service"@en .
+
+
+###  http://aiod.eu/data/ServicePortfolio
+:ServicePortfolio rdf:type owl:Class ;
+                  rdfs:subClassOf :AIoDConcept ,
+                                  <http://www.w3.org/2004/02/skos/core#Concept> ;
+                  rdfs:comment "A type of service in the portfolio of an organisation or innovation hub (e.g. technology transfer, SME support). Bridge class: instances are skos:Concept individuals of the ServicePortfolio concept scheme in the AIoD Master Taxonomy (http://aiod.eu/data/schemas/ServicePortfolio)."@en ;
+                  rdfs:label "Service Portfolio"@en .
 
 
 ###  http://aiod.eu/data/Size
@@ -2995,14 +3283,15 @@ xsd:date rdf:type rdfs:Datatype .
                         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                         owl:onDataRange xsd:decimal
                       ] ;
-      rdfs:comment "The extent of an entity relative to a specified unit." ;
+      rdfs:comment "The extent of an entity relative to a specified unit."@en ;
       rdfs:label "Size"@en .
 
 
 ###  http://aiod.eu/data/Solution
 :Solution rdf:type owl:Class ;
-          rdfs:subClassOf :EcosystemResource ;
-          rdfs:comment "The method for addressing a problem." ;
+          rdfs:subClassOf :AIoDConcept ,
+                          <http://www.w3.org/2004/02/skos/core#Concept> ;
+          rdfs:comment "A categorical AI solution pattern that uses a specific Approach to address a Problem. Bridge class: instances are skos:Concept individuals belonging to the :Solution concept scheme in the AIoD taxonomies. Sits at the Solution node of the Sector → Function → Problem → Solution → Approach conceptualisation. Concrete deployments that embody a Solution pattern are represented as AIAssets (linked via :applies) or as SuccessStory / CaseStudy / Project resources that refer to those AIAssets."@en ;
           rdfs:label "Solution"@en .
 
 
@@ -3021,7 +3310,7 @@ xsd:date rdf:type rdfs:Datatype .
 ###  http://aiod.eu/data/Storage
 :Storage rdf:type owl:Class ;
          rdfs:subClassOf :ComputeComponent ;
-         rdfs:comment "The part of a computing system for storing data." ;
+         rdfs:comment "The part of a computing system for storing data."@en ;
          rdfs:label "Storage"@en .
 
 
@@ -3033,14 +3322,22 @@ xsd:date rdf:type rdfs:Datatype .
 
 ###  http://aiod.eu/data/SuccessStory
 :SuccessStory rdf:type owl:Class ;
-              rdfs:subClassOf :AIoDConcept ,
+              rdfs:subClassOf :AIResource ,
                               [ rdf:type owl:Restriction ;
                                 owl:onProperty :announced_in ;
                                 owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                 owl:onClass :Announcement
                               ] ;
-              rdfs:comment "An impactful usage of AI in research or industry." ;
+              rdfs:comment "An impactful usage of AI in research or industry."@en ;
               rdfs:label "Success Story"@en .
+
+
+###  http://aiod.eu/data/TechnologyType
+:TechnologyType rdf:type owl:Class ;
+                rdfs:subClassOf :AIoDConcept ,
+                                <http://www.w3.org/2004/02/skos/core#Concept> ;
+                rdfs:comment "A digital technology type in which an organisation or innovation hub is active (e.g. robotics, high performance computing). Bridge class: instances are skos:Concept individuals of the TechnologyType concept scheme in the AIoD Master Taxonomy (http://aiod.eu/data/schemas/TechnologyType)."@en ;
+                rdfs:label "Technology Type"@en .
 
 
 ###  http://aiod.eu/data/TemperatureSensor
@@ -3052,21 +3349,21 @@ xsd:date rdf:type rdfs:Datatype .
 ###  http://aiod.eu/data/Training
 :Training rdf:type owl:Class ;
           rdfs:subClassOf :EducationalResource ;
-          rdfs:comment "A learning activity designed to develop specific skills or knowledge." ;
+          rdfs:comment "A learning activity designed to develop specific skills or knowledge."@en ;
           rdfs:label "Training"@en .
 
 
 ###  http://aiod.eu/data/Tutorial
 :Tutorial rdf:type owl:Class ;
           rdfs:subClassOf :EducationalResource ;
-          rdfs:comment "A set of instructions for the performance of tasks or the use of features." ;
+          rdfs:comment "A set of instructions for the performance of tasks or the use of features."@en ;
           rdfs:label "Tutorial"@en .
 
 
 ###  http://aiod.eu/data/Video
 :Video rdf:type owl:Class ;
        rdfs:subClassOf :Multimedia ;
-       rdfs:comment "A digitally produced recording of moving visual images." ;
+       rdfs:comment "A digitally produced recording of moving visual images."@en ;
        rdfs:label "Video"@en .
 
 
@@ -3083,7 +3380,7 @@ xsd:date rdf:type rdfs:Datatype .
                             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                             owl:onDataRange xsd:anyURI
                           ] ;
-          rdfs:comment "A structured sequence of processes for the accomplishment of a task." ;
+          rdfs:comment "A structured sequence of processes for the accomplishment of a task."@en ;
           rdfs:label "Workflow"@en .
 
 
@@ -3098,9 +3395,9 @@ xsd:date rdf:type rdfs:Datatype .
                                    [ rdf:type owl:Restriction ;
                                      owl:onProperty :workflow_execution_status ;
                                      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                                     owl:onDataRange xsd:string
+                                     owl:onClass <http://www.w3.org/2004/02/skos/core#Concept>
                                    ] ;
-                   rdfs:comment "The actual conduct of a previously defined workflow." ;
+                   rdfs:comment "The actual conduct of a previously defined workflow."@en ;
                    rdfs:label "Workflow Execution"@en .
 
 
@@ -3117,7 +3414,7 @@ xsd:date rdf:type rdfs:Datatype .
                                          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                          owl:onClass :AIResource
                                        ] ;
-                       rdfs:comment "The actual conduct of a separate procedure within a workflow." ;
+                       rdfs:comment "The actual conduct of a separate procedure within a workflow."@en ;
                        rdfs:label "Workflow Execution Step"@en .
 
 
@@ -3135,12 +3432,12 @@ xsd:date rdf:type rdfs:Datatype .
                                 owl:onClass :Distribution
                               ] ,
                               [ rdf:type owl:Restriction ;
-                                owl:onProperty :configuration_standard ;
+                                owl:onProperty :workflow_step_type ;
                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                                owl:onDataRange xsd:string
+                                owl:onClass <http://www.w3.org/2004/02/skos/core#Concept>
                               ] ,
                               [ rdf:type owl:Restriction ;
-                                owl:onProperty :type ;
+                                owl:onProperty :configuration_standard ;
                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                 owl:onDataRange xsd:string
                               ] ,
@@ -3148,75 +3445,38 @@ xsd:date rdf:type rdfs:Datatype .
                                 owl:onProperty :uses_configuration ;
                                 owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
                                 owl:onDataRange xsd:string
-                              ] ,
-                              [ rdf:type owl:Restriction ;
-                                owl:onProperty :workflow_step_type ;
-                                owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                                owl:onDataRange xsd:string
                               ] ;
-              rdfs:comment "A seperate procedure within a workflow." ;
+              rdfs:comment "A separate procedure within a workflow."@en ;
               rdfs:label "Workflow Step"@en .
-
-
-###  http://purl.org/dc/terms/Agent
-<http://purl.org/dc/terms/Agent> rdf:type owl:Class .
-
-
-###  http://purl.org/dc/terms/BibliographicResource
-<http://purl.org/dc/terms/BibliographicResource> rdf:type owl:Class .
-
-
-###  http://purl.org/dc/terms/Location
-<http://purl.org/dc/terms/Location> rdf:type owl:Class .
-
-
-###  http://purl.org/dc/terms/SizeOrDuration
-<http://purl.org/dc/terms/SizeOrDuration> rdf:type owl:Class .
-
-
-###  http://www.w3.org/ns/dcat#Dataset
-<http://www.w3.org/ns/dcat#Dataset> rdf:type owl:Class .
-
-
-###  http://www.w3.org/ns/dcat#Resource
-<http://www.w3.org/ns/dcat#Resource> rdf:type owl:Class .
-
-
-###  http://xmlns.com/foaf/0.1/Agent
-<http://xmlns.com/foaf/0.1/Agent> rdf:type owl:Class .
-
-
-###  http://xmlns.com/foaf/0.1/Image
-<http://xmlns.com/foaf/0.1/Image> rdf:type owl:Class .
 
 
 ###  http://xmlns.com/foaf/0.1/Organisation
 <http://xmlns.com/foaf/0.1/Organisation> rdf:type owl:Class .
 
 
-###  http://xmlns.com/foaf/0.1/Person
-<http://xmlns.com/foaf/0.1/Person> rdf:type owl:Class .
-
-
-###  http://xmlns.com/foaf/0.1/Project
-<http://xmlns.com/foaf/0.1/Project> rdf:type owl:Class .
-
-
-#################################################################
-#    Individuals
-#################################################################
-
-###  http://aiod.eu/data/
-<http://aiod.eu/data/> rdf:type owl:NamedIndividual .
-
-
 #################################################################
 #    Annotations
 #################################################################
 
-:content rdfs:comment "The main content associated with the Entry."@en ;
-         rdfs:label "content"@en ;
-         owl:deprecated "true"^^xsd:boolean .
+:country rdfs:comment "The country in which the Location is situated, drawn from the Country concept scheme in the AIoD taxonomies. Use this property on a :Location to attach a country; classes such as :Organisation, :Person, :Event, :Project, :EducationalResource and :Service reach a Country transitively via their :location property (or via :address for :ContactDetails). Inferable as dct:spatial."@en ;
+         rdfs:label "country"@en ;
+         rdfs:seeAlso :address ,
+                      :location .
+
+
+:creator rdfs:comment "An entity responsible for making the AI asset."@en ;
+         rdfs:label "creator"@en .
+
+
+:description rdfs:comment "A usually short informative text on the resource."@en ;
+             rdfs:label "description"@en .
+
+
+:language rdfs:label "language"@en .
+
+
+:source rdfs:comment "The location where the news item was originally published."@en ;
+        rdfs:label "source"@en .
 
 
 ###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/
